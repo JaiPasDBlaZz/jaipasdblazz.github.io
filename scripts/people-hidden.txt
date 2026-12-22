@@ -1,0 +1,1 @@
+# Names and GitHub logins that scripts/people.py must never show on the website, one per line.

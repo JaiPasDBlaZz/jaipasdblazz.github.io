@@ -1,0 +1,42 @@
+# Takes the two websites offline: publishes the single page of `offline/` in their place, for every
+# address. GitHub does not let Pages be turned off on a repository named <user>.github.io.
+#
+# By hand only, from the Actions tab. To bring the sites back: enable the "Website" workflow again
+# and run it.
+name: Offline
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# The same group as the Website workflow: one publication at a time.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish the offline page
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
+      - name: One page for every address
+        run: |
+          mkdir _published
+          cp offline/index.html _published/index.html
+          cp offline/index.html _published/404.html
+          printf 'User-agent: *\nDisallow:\n' > _published/robots.txt
+          touch _published/.nojekyll
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        with:
+          path: _published
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

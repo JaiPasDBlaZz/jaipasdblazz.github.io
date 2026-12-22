@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="description" content="Getting started with BlueBerry: install the add-on, set up a Stream Deck, read and drive Blender over WebSocket and HTTP, profiles and pages, Linux, security.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Getting started · BlueBerry, the Blender WebSocket and HTTP API</title>
+<link rel="canonical" href="https://jaipasdblazz.github.io/BlueBerry/docs.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BlueBerry">
+<meta property="og:url" content="https://jaipasdblazz.github.io/BlueBerry/docs.html">
+<meta property="og:title" content="Getting started · BlueBerry, the Blender WebSocket and HTTP API">
+<meta property="og:description" content="Getting started with BlueBerry: install the add-on, set up a Stream Deck, read and drive Blender over WebSocket and HTTP, profiles and pages, Linux, security.">
+<meta property="og:image" content="https://jaipasdblazz.github.io/BlueBerry/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BlueBerry: Blender's live context over WebSocket and HTTP.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1D1D1D">
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Getting started", "description": "Getting started with BlueBerry: install the add-on, set up a Stream Deck, read and drive Blender over WebSocket and HTTP, profiles and pages, Linux, security.", "url": "https://jaipasdblazz.github.io/BlueBerry/docs.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "BlueBerry", "url": "https://jaipasdblazz.github.io/BlueBerry/"}, "about": {"@type": "SoftwareApplication", "name": "BlueBerry", "url": "https://jaipasdblazz.github.io/BlueBerry/"}, "author": {"@type": "Person", "name": "JaiPasDBlaZz", "url": "https://github.com/JaiPasDBlaZz"}}</script>
+<style>
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/inter-latin-800-normal.woff2) format('woff2')}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/jetbrains-mono-latin-700-normal.woff2) format('woff2')}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+.skip{position:absolute;left:-9999px;font:600 14px Inter,sans-serif}.skip:focus{left:16px;top:8px;z-index:10;padding:8px 14px;background:#E6E6E6;color:#1D1D1D;border-radius:6px}
+body{margin:0;background:#1D1D1D}
+a{color:#7AA7F0;text-decoration:none}a:hover{color:#A9C6F7}
+a:focus-visible{outline:2px solid #A9C6F7;outline-offset:3px;border-radius:4px}
+footer a{display:inline-block;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+h1,h2,h3{margin:0;font-family:Inter,sans-serif}
+code,pre{font-family:'JetBrains Mono',monospace}
+.grid-bg{background-color:#1D1D1D;background-image:radial-gradient(#2E2E2E 1.2px,transparent 1.2px);background-size:24px 24px}
+.doc p,.doc li{color:#C4C4C4}.doc code{color:#F2B98C;font-size:.92em}.doc p code,.doc li code{overflow-wrap:anywhere}.doc pre code{color:#CFCFCF}
+.doc table{border-collapse:collapse;width:100%;font-size:14px}.doc th,.doc td{text-align:left;padding:8px 10px;border-bottom:1px solid #333;vertical-align:top}.doc th{color:#8A8A8A;font-weight:600}
+.arrow-v{display:none}
+@media (max-width: 900px){.flow{flex-direction:column !important;align-items:stretch !important}.flow .node{flex:0 0 auto !important}.arrow-h{display:none}.arrow-v{display:block;margin:0 auto}}
+@media (max-width: 640px){.hero-title{font-size:40px !important;line-height:1.05 !important}.sec-title{font-size:30px !important}.sec{padding-top:72px !important}#top{padding-top:32px !important}}
+</style>
+<link rel="stylesheet" href="menu.css">
+<script src="menu.js" defer></script>
+</head>
+<body>
+<a href="#content" class="skip">Skip to content</a>
+<div style="background: #1D1D1D; color: #E6E6E6; font-family: Inter, sans-serif; font-size: 16px; line-height: 1.6">
+<div class="topbar" style="background: #2B2B2B; border-bottom: 1px solid #141414">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 24px; min-height: 52px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="./" style="display: flex; align-items: center; gap: 6px; color: #E6E6E6; font-weight: 800; font-size: 18px">
+<img src="favicon.svg" alt="" width="26" height="26">
+BlueBerry</a>
+<nav aria-label="Main" style="display: flex; align-items: center; gap: 4px; font-size: 14px">
+<button type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu-links">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-open" d="M4 7h16M4 12h16M4 17h16"></path><path class="menu-close" d="M6 6l12 12M18 6L6 18"></path></svg>
+</button>
+<div id="menu-links" class="menu-links">
+<a href="./#builds" style="color: #CFCFCF; padding: 8px 12px">Download</a>
+<a aria-current="page" href="docs.html" style="color: #FFFFFF; padding: 8px 12px">Getting started</a>
+<a href="api.html" style="color: #CFCFCF; padding: 8px 12px">API</a>
+<a href="commands.html" style="color: #CFCFCF; padding: 8px 12px">Commands</a>
+<a href="architecture.html" style="color: #CFCFCF; padding: 8px 12px">Architecture</a>
+<a href="https://jaipasdblazz.github.io/BananaDeck/" style="color: #1D1D1D; background: #E6E6E6; font-weight: 600; padding: 8px 14px; border-radius: 6px; display: inline-flex; align-items: center; gap: 8px"><img src="bananadeck.svg" alt="" width="20" height="20">BananaDeck</a>
+</div>
+<a data-give class="menu-coffee" href="https://buymeacoffee.com/JaiPasDBlaZz" target="_blank" rel="noopener" title="Buy me a coffee"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="flex: none; color: #7AA7F0"><path d="M5 9h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"></path><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"></path><path d="M9 5V3M13 5V3"></path></svg><span>Buy me a coffee<span class="vh"> (opens in a new tab)</span></span></a>
+</nav>
+</div>
+</div>
+
+<div style="max-width: 1280px; margin: 0 auto; padding: 48px 24px 0; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<nav aria-label="Documentation" style="flex: 1 1 200px; max-width: 240px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 2px"><code style="color: #7AA7F0; font-size: 12px; margin-bottom: 6px">DOCS</code><a aria-current="page" href="docs.html" style="color: #FFFFFF; font-weight: 700; font-size: 14px; padding: 4px 0">Getting started</a><a href="api.html" style="color: #A8A8A8; font-weight: 500; font-size: 14px; padding: 4px 0">API reference</a><a href="commands.html" style="color: #A8A8A8; font-weight: 500; font-size: 14px; padding: 4px 0">Commands</a><a href="architecture.html" style="color: #A8A8A8; font-weight: 500; font-size: 14px; padding: 4px 0">Architecture</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px; border-top: 1px solid #333; padding-top: 14px"><code style="color: #8A8A8A; font-size: 12px; margin-bottom: 6px">ON THIS PAGE</code><a href="#variants" style="color: #B8B8B8; font-size: 14px; padding: 4px 0">Two builds</a><a href="#install" style="color: #B8B8B8; font-size: 14px; padding: 4px 0">Install</a><a href="#streamdeck" style="color: #B8B8B8; font-size: 14px; padding: 4px 0">With a Stream Deck</a><a href="#quick" style="color: #B8B8B8; font-size: 14px; padding: 4px 0">Quick start</a><a href="#live" style="color: #B8B8B8; font-size: 14px; padding: 4px 0">Live in a few lines</a><a href="#blender" style="color: #B8B8B8; font-size: 14px; padding: 4px 0">In Blender</a><a href="#pages" style="color: #B8B8B8; font-size: 14px; padding: 4px 0">Profiles and pages</a><a href="#linux" style="color: #B8B8B8; font-size: 14px; padding: 4px 0">Linux</a><a href="#security" style="color: #B8B8B8; font-size: 14px; padding: 4px 0">Security</a><a href="#build" style="color: #B8B8B8; font-size: 14px; padding: 4px 0">Building the add-on</a></div>
+</nav>
+<main id="content" class="doc" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 22px; max-width: 860px">
+<h1 style="font-size: 44px; font-weight: 800; letter-spacing: -0.02em">Getting started</h1>
+<p style="margin: 0; font-size: 18px; color: #B8B8B8">Install the add-on, start Blender, talk to it. No dependency, nothing to configure.</p>
+<h2 id="variants" style="font-size: 28px; font-weight: 800; letter-spacing: -0.01em; margin-top: 24px">Two builds</h2>
+<p style="margin: 0">Both are built from the same code and share the same extension id: installing one replaces the other and keeps your settings.</p>
+<div style="overflow-x: auto"><table><thead><tr><th>Build</th><th>File</th><th>Contains</th></tr></thead><tbody><tr><td><strong>Stream Deck ready</strong></td><td><a href="https://github.com/JaiPasDBlaZz/BananaDeck/releases/latest/download/BananaDeck-addon.zip"><code>BananaDeck-addon.zip</code></a></td><td>The bridge, the BananaDeck plugin, its installer and the “Add to deck” menus.</td></tr><tr><td><strong>Vanilla</strong></td><td><a href="https://github.com/JaiPasDBlaZz/BlueBerry/releases/latest/download/BlueBerry.zip"><code>BlueBerry.zip</code></a></td><td>The bridge alone: WebSocket, HTTP, commands and the input overlay. For your own client.</td></tr></tbody></table></div>
+<h2 id="install" style="font-size: 28px; font-weight: 800; letter-spacing: -0.01em; margin-top: 24px">Install</h2>
+<p style="margin: 0">Drag the <code>.zip</code> onto the Blender window (<strong>5.0 or newer</strong>) and confirm. It is a Blender Extension: nothing to unzip, nothing to copy, no <code>pip install</code>.</p>
+<p style="margin: 0">The server starts with the add-on, on <code>localhost:17112</code>. Host, port and log level are in the add-on preferences. The <strong>N</strong> panel (BlueBerry tab) shows the server status and the number of clients.</p>
+<h2 id="streamdeck" style="font-size: 28px; font-weight: 800; letter-spacing: -0.01em; margin-top: 24px">With a Stream Deck</h2>
+<ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px"><li>Install the app that drives the Stream Deck: the <strong>Elgato Stream Deck</strong> app 6.6 or later (Windows, macOS), or <a href="https://github.com/nekename/OpenDeck">OpenDeck</a> (Linux).</li><li>Install the <strong>Stream Deck ready</strong> build in Blender.</li><li>Open <strong>Edit ▸ Preferences ▸ Add-ons ▸ BananaDeck</strong> and click <strong>Install everything</strong>. A window lists what will be done on your computer before you confirm.</li></ol>
+<p style="margin: 0">With the Elgato app, its own window then asks you to confirm the plugin. With OpenDeck, the plugin and the pages are copied for you. The Stream Deck then changes page with the mode (Object, Edit, Sculpt…) and with the editor under the mouse (Shader Editor, Timeline, Graph Editor…).</p>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px"><li>The installer never runs anything that needs administrator rights, and never overwrites a page you already have. When something is missing, it shows the link or the command to run.</li><li>To leave a Stream Deck alone (OpenDeck), uncheck it under <strong>Blender pages on</strong> before installing.</li><li>The plugin is embedded in the add-on for Windows, macOS and Linux. Under <strong>Advanced</strong>, <strong>Build from source</strong> compiles it on your computer instead: for developers, with <strong>Plugin sources</strong> set to a local copy of the BananaDeck sources.</li><li>An installed plugin is never replaced by an older version.</li></ul>
+<p style="margin: 0">Pages, keys and plugin settings are described on the <a href="https://jaipasdblazz.github.io/BananaDeck/">BananaDeck website</a>.</p>
+<h2 id="quick" style="font-size: 28px; font-weight: 800; letter-spacing: -0.01em; margin-top: 24px">Quick start</h2>
+<div style="background: #262626; border: 1px solid #141414; border-radius: 10px; overflow: hidden"><div style="background: #303030; padding: 6px 14px; font-size: 12px; color: #A8A8A8">terminal</div><pre style="margin: 0; padding: 14px 16px; font-size: 13px; line-height: 1.65; color: #CFCFCF; white-space: pre-wrap; overflow-wrap: anywhere"># What does this bridge support? (versions, endpoints, ops)
+curl http://localhost:17112/capabilities
+
+# Read paths, written exactly as in Blender's Python console
+curl "http://localhost:17112/paths?paths=mode,scene.frame_current,active_object.name"
+
+# Switch Blender to Sculpt mode
+curl -X POST http://localhost:17112/command \
+  -H "Content-Type: application/json" \
+  -d '{"op": "mode.set", "params": {"mode": "SCULPT"}}'
+
+# Run an operator, in Object Mode
+curl -X POST http://localhost:17112/command \
+  -H "Content-Type: application/json" \
+  -d '{"op": "operator.run", "params": {"idname": "object.shade_smooth", "mode": "OBJECT", "execute": true}}'</pre></div>
+<p style="margin: 0">Every endpoint is in the <a href="api.html">API reference</a>, every op in <a href="commands.html">Commands</a>.</p>
+<h2 id="live" style="font-size: 28px; font-weight: 800; letter-spacing: -0.01em; margin-top: 24px">Live in a few lines</h2>
+<p style="margin: 0">The WebSocket lets you watch any bpy path and send commands on the same socket. The server answers with the current values (<code>state</code>), then sends each change (<code>changes</code>).</p>
+<div style="background: #262626; border: 1px solid #141414; border-radius: 10px; overflow: hidden"><div style="background: #303030; padding: 6px 14px; font-size: 12px; color: #A8A8A8">watch.js</div><pre style="margin: 0; padding: 14px 16px; font-size: 13px; line-height: 1.65; color: #CFCFCF; white-space: pre-wrap; overflow-wrap: anywhere">const ws = new WebSocket("ws://localhost:17112/");
+const send = (msg) =&gt; ws.send(JSON.stringify(msg));
+
+ws.onopen = () =&gt; {
+  send({ type: "watch", id: 1,
+         paths: ["mode", "area.ui_type", "tool_settings.sculpt.brush.size"] });
+  // same socket, same vocabulary
+  send({ type: "command", id: "a7", op: "mode.set", params: { mode: "SCULPT" } });
+};
+
+ws.onmessage = (e) =&gt; {
+  const msg = JSON.parse(e.data);
+  if (msg.type === "state" || msg.type === "changes") console.log(msg.values);
+};</pre></div>
+<div style="background: #262626; border-radius: 8px; padding: 12px 16px; font-size: 14px; color: #CFCFCF; border: 1px solid #3A3A2A"><strong style="color: #C7C729">Note.</strong> A web page is refused by default: run this from Node.js or another program, or add the origin of your page to <strong>Allowed web origins</strong> (see <a href="#blender">In Blender</a>) and restart the server.</div>
+<h2 id="blender" style="font-size: 28px; font-weight: 800; letter-spacing: -0.01em; margin-top: 24px">In Blender</h2>
+<p style="margin: 0">The <strong>BlueBerry</strong> tab of the 3D View sidebar (<strong>N</strong>) has two panels. <strong>Network</strong> shows the server and its clients, with <strong>Start</strong>, <strong>Restart</strong> and <strong>Disable</strong>. <strong>Input Overlay</strong> draws in the 3D View the keys you press and the commands received, each with its Blender shortcut.</p>
+<p style="margin: 0">In the preferences of the add-on, under <strong>Advanced</strong>:</p>
+<div style="overflow-x: auto"><table><thead><tr><th>Setting</th><th>Default</th><th>Role</th></tr></thead><tbody><tr><td>Host</td><td><code>localhost</code></td><td>Address the server listens on.</td></tr><tr><td>Port</td><td><code>17112</code></td><td>Port of the server.</td></tr><tr><td>Log Level</td><td>Info</td><td>Detail of the messages in Blender’s console.</td></tr><tr><td>Mode auto-switch (commands)</td><td>on</td><td>A command that names a mode switches to it first. Off: it gets a <code>409</code>.</td></tr><tr><td>Allowed web origins</td><td>empty</td><td>Web pages allowed to use the bridge, comma separated (for a page served by a local dev server: <code>http://localhost:5173</code>). Empty: none.</td></tr></tbody></table></div>
+<p style="margin: 0">They apply when the server restarts (<strong>Network ▸ Restart</strong>).</p>
+<p style="margin: 0"><strong>Add to deck</strong> (Stream Deck ready build): right-click a tool, an operator, a property, a menu button, a brush, a material, an object or a node group, then <strong>Add to deck</strong> puts it on a <strong>Slot</strong> key of your Stream Deck. It also works in the Asset Browser. With several Stream Decks, the menu groups the Slots by deck.</p>
+<h2 id="pages" style="font-size: 28px; font-weight: 800; letter-spacing: -0.01em; margin-top: 24px">Profiles and pages</h2>
+<p style="margin: 0">In the preferences of the Stream Deck ready build:</p>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px"><li>The <strong>first installation assistant</strong> opens by itself the first time the add-on runs on a computer, never after an update: the Stream Decks, the pages of each one, then the installation, shown while it runs. With the Elgato app the Stream Decks are only known once the plugin runs, so they are chosen right after the installation. <code>BANANADECK_NO_FIRST_RUN=1</code> in the environment turns it off, and <strong>Open the first installation assistant</strong> (Advanced) shows it again.</li><li><strong>Choose decks and pages</strong> is an assistant in three steps: the Stream Decks that get the Blender pages, the pages of each one, a summary. The pages of each deck are then listed under it: take one away, or change the modes and editors that show it. In a mode or an editor whose page is left out, the deck keeps the page it shows.</li><li><strong>Pages follow</strong> chooses what changes the page: the modes only, or the modes and the editor under the mouse.</li><li><strong>Export</strong> saves a profile as it is now, with your keys, settings and icons, in a <code>.streamDeckProfile</code> file: from OpenDeck to the Elgato app, or the other way round.</li><li><strong>Install</strong> opens such a file on the other computer. Choose the pages you want, in a new profile or in the existing one (OpenDeck), whose replaced pages are kept in <code>bananadeck-replaced-&lt;date&gt;/</code>.</li><li><strong>New page</strong> (OpenDeck) adds a page and connects it to the modes and editors you choose.</li></ul>
+<h3 style="font-size: 18px; font-weight: 700; margin-top: 8px">Sharing pages with other people</h3>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px"><li><strong>Share pages with the community</strong> makes a file of the pages you choose, with a name, your name and a description, under the CC BY 4.0 license. The Python files run by your <strong>Run custom script</strong> keys go in the file, so everyone can read them. The paths of your computer do not: the window tells you if a key still holds one, or uses an asset of your own library.</li><li><strong>Install pages someone shared</strong> opens such a file. You see who made the pages, with which Blender, and what the keys of each page do, then choose the pages and where they go. Nothing replaces a page of yours unless you ask for it.</li><li><strong>Scripts.</strong> A script can do anything on your computer. When the chosen pages run scripts, the window shows a warning and the first lines of each one, and <strong>Read the scripts in the Text Editor</strong> puts their full code in Blender. They are installed only if you check <strong>I have read these scripts: install them</strong>; otherwise the pages are installed without the keys that run a script. An installed script goes to a <code>shared</code> folder next to your own scripts, never over a file, and runs only when you press its key.</li></ul>
+<p style="margin: 0">Install the plugins used by your keys on the other computer first. Keys that only exist on one side (folders and multi-actions of the Elgato app, OpenDeck’s Run Command…) are left out and listed; the Hotkeys of the Elgato app become Shortcut keys. In the Elgato app, a plugin can only switch the pages of its own profiles: with <strong>Follow the Blender mode</strong>, the plugin puts your pages in one of them (“My Blender 1 XL”…), which the app asks you to install. Shared pages are on the <a href="https://jaipasdblazz.github.io/BananaDeck/pages.html">BananaDeck website</a>.</p>
+<h2 id="linux" style="font-size: 28px; font-weight: 800; letter-spacing: -0.01em; margin-top: 24px">Linux</h2>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px"><li><strong>Stream Deck.</strong> Elgato has no Linux app: <a href="https://github.com/nekename/OpenDeck">OpenDeck</a> replaces it, and its packages set the udev rules that give access to the device. <strong>Install everything</strong> saves a copy of your OpenDeck profiles in <code>bananadeck-backups/</code> in the OpenDeck folder, copies the plugin to <code>~/.config/opendeck/plugins/</code> (or the folder of the OpenDeck Flatpak), then asks OpenDeck to load it. If OpenDeck does not show it, restart OpenDeck.</li><li><strong>Updating.</strong> Run the installation again <strong>without removing the plugin first</strong>: removing a plugin in OpenDeck erases its keys from your pages.</li><li><strong>Real keystrokes</strong> depend on your desktop: tested on KDE Plasma (Wayland) and Sway, they should work on GNOME, Xfce, Cinnamon, MATE and Hyprland.</li><li><strong>Blender from Flathub (Flatpak) does not find OpenDeck.</strong> Flatpak keeps Blender away from OpenDeck’s folder, so <strong>Install everything</strong> says that OpenDeck is missing. Use Blender from <a href="https://www.blender.org/download/">blender.org</a> or from your distribution, or copy the plugin by hand: the <a href="https://jaipasdblazz.github.io/BananaDeck/#install">BananaDeck website</a> has the plugin alone.</li><li><strong>Messages of the add-on</strong> go to the terminal that started Blender, or to the journal when Blender was started from the desktop: <code>journalctl --user -b | grep blueberry</code>.</li></ul>
+<p style="margin: 0">Where Blender keeps its add-ons (<code>&lt;version&gt;</code>: <code>5.3</code>…):</p>
+<div style="overflow-x: auto"><table><thead><tr><th>Blender</th><th>Extensions</th></tr></thead><tbody><tr><td>Distribution package, official archive</td><td><code>~/.config/blender/&lt;version&gt;/extensions/user_default/</code></td></tr><tr><td>Flatpak (<code>org.blender.Blender</code>)</td><td><code>~/.var/app/org.blender.Blender/config/blender/&lt;version&gt;/extensions/user_default/</code></td></tr></tbody></table></div>
+<h2 id="security" style="font-size: 28px; font-weight: 800; letter-spacing: -0.01em; margin-top: 24px">Security</h2>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px"><li><strong>Web pages are refused.</strong> A browser sends an <code>Origin</code> header with its cross-site requests. Any origin outside <strong>Allowed web origins</strong> gets a <code>403</code>, over HTTP and WebSocket. So does a request without <code>Origin</code> that the browser marks as coming from another page. <code>POST /command</code> also requires <code>Content-Type: application/json</code>, and a <code>Host</code> header that does not name this computer is refused (protection against DNS rebinding).</li><li><strong>Local programs are trusted.</strong> There is no password: a program running on this computer can run any operator, including destructive ones, and any Python file it can name (<code>script.run</code>). Such a program already has access to your files.</li><li><strong>Keep the server on <code>localhost</code>.</strong> Listening on another address gives the same control to anyone who can reach it. On all interfaces (<code>0.0.0.0</code>), the <code>Host</code> check is off too. If you need it, protect the port yourself (firewall, VPN, authenticated proxy).</li></ul>
+<h2 id="build" style="font-size: 28px; font-weight: 800; letter-spacing: -0.01em; margin-top: 24px">Building the add-on</h2>
+<p style="margin: 0">From the sources, with Python 3.11+ and Blender:</p>
+<div style="background: #262626; border: 1px solid #141414; border-radius: 10px; overflow: hidden"><div style="background: #303030; padding: 6px 14px; font-size: 12px; color: #A8A8A8">terminal</div><pre style="margin: 0; padding: 14px 16px; font-size: 13px; line-height: 1.65; color: #CFCFCF; white-space: pre-wrap; overflow-wrap: anywhere"># The bridge alone
+python tools/build_release.py --variant vanilla
+
+# Both builds, with the Stream Deck plugin embedded in the first one
+python tools/build_release.py --variant all --rust-package path/to/plugin.streamDeckPlugin
+
+# Install a .zip in a throwaway Blender profile, start it and query it
+python tools/smoke_test.py dist/BlueBerry-0.1.0.zip</pre></div>
+<p style="margin: 0">The files are written to <code>dist/</code>. <code>--variant</code> takes <code>streamdeck</code> (default), <code>vanilla</code> or <code>all</code>. Blender is found with <code>--blender &lt;path&gt;</code>, the <code>BLENDER_BIN</code> variable, or the usual locations. The build fails if the files the two builds share differ. How the code is organized: <a href="architecture.html">Architecture</a>.</p>
+</main>
+</div>
+<footer style="max-width: 1280px; margin: 0 auto; padding: 80px 24px 48px; font-size: 13px; color: #8E8E8E; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px">
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px"><span>Made with love <a href="https://forum.blender.org/u/cyanurzz/summary" target="_blank" rel="noopener">since 2023<span class="vh"> (proof on the Blender forum, opens in a new tab)</span></a>, released in 2026, by <a href="https://github.com/JaiPasDBlaZz">JaiPasDBlaZz</a></span><a data-give href="https://buymeacoffee.com/JaiPasDBlaZz" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="flex: none"><path d="M5 9h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"></path><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"></path><path d="M9 5V3M13 5V3"></path></svg> Buy me a coffee<span class="vh"> (opens in a new tab)</span></a><a href="https://discord.gg/JpmWuTXefY" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="flex: none"><path d="M4 5h16v11H11l-5 4v-4H4z"></path><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"></path></svg> Join the Discord<span class="vh"> (opens in a new tab)</span></a></span>
+<span>BlueBerry is an independent project, not affiliated with the Blender Foundation or Elgato.</span>
+</footer>
+</div>
+</body>
+</html>

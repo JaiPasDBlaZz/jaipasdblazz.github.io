@@ -1,0 +1,8 @@
+# Compared byte for byte by the tests, on every system.
+packs/** text eol=lf
+BananaDeck/packs/*.json text eol=lf
+BananaDeck/packs/**/*.svg text eol=lf
+BananaDeck/pages/*.json text eol=lf
+*.zip binary
+*.streamDeckProfile binary
+*.streamDeckPlugin binary

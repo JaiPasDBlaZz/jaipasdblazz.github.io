@@ -1,0 +1,16 @@
+[package]
+name = "bananadeck-gallery"
+version = "0.1.0"
+edition = "2024"
+description = "Builds the galleries of the BananaDeck website: icon packs and shared pages"
+license = "GPL-3.0-or-later"
+publish = false
+
+[dependencies]
+anyhow = "1"
+# Draws the keys like the plugin does: its repository must be checked out next to this one.
+banana-deck = { path = "../../BananaDeck" }
+base64 = "0.23"
+serde = "1"
+serde_json = "1"
+zip = { version = "9.0.5", default-features = false, features = ["deflate"] }
