@@ -11,6 +11,10 @@ writes the same cards in the page, between the `<!--gallery:cards-->` marks, and
 search engines (schema.org ItemList) between the `<!--gallery:data-->` marks. The scripts replace
 these cards with theirs, which also open the viewer and the choice of format.
 
+It also stops when a gallery is not complete: a description (or the name of a script) without
+French words in lang/fr.json, or shared pages without their file for one of the two apps. The
+names of packs and pages stay as their author wrote them: they are the names the apps show.
+
 Run it after `cargo run --manifest-path gallery/Cargo.toml` and `python3 scripts/scripts_gallery.py --write`. The "Website" workflow runs it too,
 just before it publishes, so the published cards always match the galleries.
 """
@@ -115,6 +119,23 @@ def item_list(name, page, items, picture):
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + '</script>'
 
 
+def check(packs, shared, scripts):
+    """Nothing goes on the site half done: every description has its French words, and shared
+    pages are offered for both apps, the Elgato one (.streamDeckProfile) and OpenDeck (.zip)."""
+    french = json.loads((SITE / 'lang' / 'fr.json').read_text(encoding='utf-8'))
+    wrong = []
+    for kind, items in (('pack', packs), ('pages', shared), ('script', scripts)):
+        for item in items:
+            texts = [item['description']] + ([item['name']] if kind == 'script' else [])
+            wrong += [f'{kind} "{item["name"]}": no French words in BananaDeck/lang/fr.json for "{text}"' for text in texts if not french.get(text)]
+    for item in shared:
+        for app, file in (('the Elgato app', item.get('file')), ('OpenDeck', (item.get('opendeck') or {}).get('file'))):
+            if not file or not (SITE / 'pages' / file).is_file() or not (SITE / 'pages' / file).stat().st_size:
+                wrong.append(f'pages "{item["name"]}": no file for {app}')
+    if wrong:
+        raise SystemExit('gallery_html: the galleries are not complete\n  ' + '\n  '.join(wrong))
+
+
 def fill(text, mark, content):
     pattern = re.compile(rf'(<!--gallery:{mark}-->).*?(<!--/gallery:{mark}-->)', re.S)
     if not pattern.search(text):
@@ -126,6 +147,7 @@ def main():
     packs = json.loads((SITE / 'packs' / 'packs.json').read_text(encoding='utf-8'))
     shared = json.loads((SITE / 'pages' / 'pages.json').read_text(encoding='utf-8'))
     scripts = json.loads((SITE / 'scripts' / 'scripts.json').read_text(encoding='utf-8'))
+    check(packs, shared, scripts)
     first = lambda item: f'pages/{item["id"]}/{item["pages"][0]["number"]}.svg'
     jobs = [
         (SITE / 'packs.html', ''.join(map(pack_card, packs)),

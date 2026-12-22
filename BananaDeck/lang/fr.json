@@ -370,5 +370,9 @@
  "Keep it to one thing, in a": "Une seule chose à la fois, dans un fichier",
  "file with a first comment that says what.": "dont le premier commentaire dit laquelle.",
  "Share your scripts.": "Partage tes scripts.",
- "Scripts": "Scripts"
+ "Scripts": "Scripts",
+ "Download for OpenDeck": "Télécharger pour OpenDeck",
+ "(Linux, .zip, % KB)": "(Linux, .zip, % Ko)",
+ "This list needs JavaScript. The packs are also on": "Cette liste a besoin de JavaScript. Les packs sont aussi sur",
+ "This list needs JavaScript. The pages are also on": "Cette liste a besoin de JavaScript. Les pages sont aussi sur"
 }

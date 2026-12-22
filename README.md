@@ -66,6 +66,10 @@ python3 scripts/gallery_html.py --write         # the cards in the HTML of the t
 
 Run both again when the built-in icons of the plugin change.
 
+`gallery_html.py` stops, here and in the workflow that publishes, when a pack, shared pages or a
+script has a description without French words in `BananaDeck/lang/fr.json`, or when shared pages
+lack their file for one of the two apps (the Elgato one and OpenDeck).
+
 ## Downloads
 
 The download links of the pages point to the latest GitHub release of each repository:

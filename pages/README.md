@@ -61,7 +61,14 @@ they go. If they run scripts, Blender shows their code first and installs them o
    (`<name>-opendeck.zip`, with the scripts if they run some), the pictures and `pages.json` in `BananaDeck/pages/`.
    For a zip of OpenDeck pages (`<name>.zip` or `<name>-opendeck.zip`), the `.streamDeckProfile` is
    made from it.
-3. Run `cargo test --manifest-path gallery/Cargo.toml`, look at the page, and commit `pages/` and `BananaDeck/pages/` together.
+3. Add the French words of the description to `BananaDeck/lang/fr.json`: the English text, then
+   its translation. If the pages run scripts, give each one its line in
+   `community-scripts/scripts.json` (see [its README](../community-scripts/README.md)) and run
+   `python3 scripts/scripts_gallery.py --write`.
+4. Run `python3 scripts/gallery_html.py --write`: it stops if the French words are missing, or if
+   the pages are not there for both apps (`.streamDeckProfile` and OpenDeck `.zip`). Then
+   `python3 scripts/french.py --write`.
+5. Run `cargo test --manifest-path gallery/Cargo.toml`, look at the page, and commit `pages/` and `BananaDeck/` together.
 
 ## Removing pages
 
