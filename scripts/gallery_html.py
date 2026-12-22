@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Writes the cards of the galleries in the HTML of the Packs and Pages pages.
+"""Writes the cards of the galleries in the HTML of the Packs, Pages and Scripts pages.
 
     python3 scripts/gallery_html.py            # says whether the pages are up to date
-    python3 scripts/gallery_html.py --write    # writes the cards in the two pages
+    python3 scripts/gallery_html.py --write    # writes the cards in the three pages
 
-The cards are drawn by packs.js and pages.js from packs/packs.json and pages/pages.json. A search
-engine, an assistant or a link preview that does not run scripts would see two empty lists: this
+The cards are drawn by packs.js, pages.js and scripts.js from packs/packs.json, pages/pages.json and
+scripts/scripts.json. A search
+engine, an assistant or a link preview that does not run scripts would see three empty lists: this
 writes the same cards in the page, between the `<!--gallery:cards-->` marks, and their list for
 search engines (schema.org ItemList) between the `<!--gallery:data-->` marks. The scripts replace
 these cards with theirs, which also open the viewer and the choice of format.
 
-Run it after `cargo run --manifest-path gallery/Cargo.toml`. The "Website" workflow runs it too,
+Run it after `cargo run --manifest-path gallery/Cargo.toml` and `python3 scripts/scripts_gallery.py --write`. The "Website" workflow runs it too,
 just before it publishes, so the published cards always match the galleries.
 """
 import html
@@ -18,10 +19,12 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 SITE = Path(__file__).resolve().parent.parent / 'BananaDeck'
 ADDRESS = 'https://jaipasdblazz.github.io/BananaDeck/'
 SHOWN = 4  # pages of a large set drawn on its card, as in pages.js
+PEEK = 9  # lines of code on the card of a script, as in scripts.js
 KINDS = {'modeling': 'Object and Edit', 'sculpt-paint': 'Sculpt and paint', 'grease-pencil': 'Grease Pencil', 'nodes': 'Nodes',
          'animation': 'Animation', 'image-video': 'Image and video', 'editors': 'Other editors'}
 ARROW = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
@@ -69,7 +72,8 @@ def pages_card(item):
     if item.get('blender'):
         facts += f'<span>Blender {e(item["blender"])}</span>'
     scripts = item.get('scripts')
-    facts += f'<span class="has-scripts">Runs {scripts} Python scripts: read them before you install</span>' if scripts else '<span>No script</span>'
+    facts += (f'<span class="has-scripts"><a href="scripts.html?source=pages&amp;q={e(quote(item["name"]))}">Runs {scripts} Python scripts: read them before you install</a></span>'
+              if scripts else '<span>No script</span>')
     download = (f'<a class="btn primary" href="pages/{e(item["file"])}" download="{e(item["file"])}">'
                 f'<span>Download</span><span class="pack-size">for the Elgato app</span></a>')
     other = item['opendeck']
@@ -83,11 +87,29 @@ def pages_card(item):
             f'<p class="pack-facts">{facts}</p></div><div class="pack-get">{get}</div></li>')
 
 
+def script_card(script):
+    name = script['file'].rsplit('/', 1)[-1]
+    lines = ''.join(f'<span class="l">{e(line, quote=False) or " "}</span>' for line in script['code'].splitlines()[:PEEK])
+    more = 'Read the line' if script['lines'] == 1 else f'Read the {script["lines"]} lines'
+    source = f'From the pages {e(script["pages"])}' if script['source'] == 'pages' else 'From the community'
+    facts = by(script)
+    if script.get('blender'):
+        facts += f'<span>Blender {e(script["blender"])}</span>'
+    facts += f'<span>{e(script["license"])}</span>'
+    # Without the script, "Read the script" opens the file itself.
+    return (f'<li class="script" id="{e(script["id"])}"><div class="code-peek"><pre class="code" data-i18n-off>{lines}</pre><span class="cover-more">{more}</span></div>'
+            f'<div class="pack-text"><p class="pack-tags"><span class="is-profile">{source}</span><span>{"Works on its own" if script["alone"] else "Needs BananaDeck"}</span></p>'
+            f'<h3>{e(script["name"])}</h3><p>{e(script["description"])}</p><p class="pack-facts">{facts}</p></div>'
+            f'<div class="script-get"><a class="btn" href="scripts/{e(script["file"])}">Read the script</a>'
+            f'<a class="btn primary" href="scripts/{e(script["file"])}" download="{e(name)}">Download .py</a></div></li>')
+
+
 def item_list(name, page, items, picture):
     """The list of a gallery for search engines."""
     elements = [{'@type': 'ListItem', 'position': n, 'item': {
         '@type': 'CreativeWork', 'name': item['name'], 'description': item['description'],
-        'image': ADDRESS + picture(item), 'url': f'{ADDRESS}{page}', 'license': 'https://creativecommons.org/licenses/by/4.0/',
+        **({'image': ADDRESS + picture(item)} if picture else {'@type': 'SoftwareSourceCode', 'programmingLanguage': 'Python'}),
+        'url': f'{ADDRESS}{page}', 'license': 'https://creativecommons.org/licenses/by/4.0/',
         'author': {'@type': 'Person', 'name': item['author']}, 'isAccessibleForFree': True}} for n, item in enumerate(items, 1)]
     data = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': name, 'numberOfItems': len(items), 'itemListElement': elements}
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + '</script>'
@@ -103,12 +125,15 @@ def fill(text, mark, content):
 def main():
     packs = json.loads((SITE / 'packs' / 'packs.json').read_text(encoding='utf-8'))
     shared = json.loads((SITE / 'pages' / 'pages.json').read_text(encoding='utf-8'))
+    scripts = json.loads((SITE / 'scripts' / 'scripts.json').read_text(encoding='utf-8'))
     first = lambda item: f'pages/{item["id"]}/{item["pages"][0]["number"]}.svg'
     jobs = [
         (SITE / 'packs.html', ''.join(map(pack_card, packs)),
          item_list('Blender icon packs for Stream Deck', 'packs.html', packs, lambda p: f'packs/{p["id"]}/1.svg')),
         (SITE / 'pages.html', ''.join(map(pages_card, shared)),
          item_list('Stream Deck profiles and pages for Blender', 'pages.html', shared, first)),
+        (SITE / 'scripts.html', ''.join(map(script_card, scripts)),
+         item_list('Python scripts for Blender', 'scripts.html', scripts, None)),
     ]
     late = []
     for page, cards, data in jobs:

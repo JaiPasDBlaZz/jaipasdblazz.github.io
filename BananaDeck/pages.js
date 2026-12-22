@@ -97,7 +97,8 @@
       const line = el('p', { className: 'pack-facts' }, by(set.author, set.photo));
       if (full) line.append(el('span', {}, set.license));
       if (set.blender) line.append(el('span', {}, `Blender ${set.blender}`));
-      line.append(set.scripts ? text(el('span', { className: 'has-scripts' }), 'Runs % Python scripts: read them before you install', String(set.scripts)) : text(el('span'), 'No script'));
+      // The scripts of a set are one click away, on the Scripts page.
+      line.append(set.scripts ? el('span', { className: 'has-scripts' }, text(el('a', { href: `${document.documentElement.lang === 'fr' ? 'fr/' : ''}scripts.html?source=pages&q=${encodeURIComponent(set.name)}` }), 'Runs % Python scripts: read them before you install', String(set.scripts))) : text(el('span'), 'No script'));
       return line;
     };
     // Every page in full size, drawn when asked for: forty pictures are not loaded for nothing.

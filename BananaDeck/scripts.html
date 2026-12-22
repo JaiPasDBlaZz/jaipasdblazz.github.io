@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Blender Python scripts for your Stream Deck, free · BananaDeck</title>
+<meta name="description" content="Free Python scripts for Blender, to run from a Stream Deck key or on their own. Read the code of each one, copy it or download it, and share yours.">
+<link rel="canonical" href="https://jaipasdblazz.github.io/BananaDeck/scripts.html">
+<link rel="alternate" hreflang="en" href="https://jaipasdblazz.github.io/BananaDeck/scripts.html">
+<link rel="alternate" hreflang="fr" href="https://jaipasdblazz.github.io/BananaDeck/fr/scripts.html">
+<link rel="alternate" hreflang="x-default" href="https://jaipasdblazz.github.io/BananaDeck/scripts.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BananaDeck">
+<meta property="og:url" content="https://jaipasdblazz.github.io/BananaDeck/scripts.html">
+<meta property="og:title" content="Blender Python scripts for your Stream Deck, free · BananaDeck">
+<meta property="og:description" content="Free Python scripts for Blender, to run from a Stream Deck key or on their own. Read the code of each one, copy it or download it, and share yours.">
+<meta property="og:image" content="https://jaipasdblazz.github.io/BananaDeck/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BananaDeck: stop hunting for shortcuts, just create. A banana on a key.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preload" href="fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="packs.css">
+<script src="menu.js" defer></script>
+<script src="scripts.js" defer></script>
+<script src="i18n.js" defer></script>
+<!--gallery:data--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Python scripts for Blender", "numberOfItems": 2, "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "SoftwareSourceCode", "name": "Join and voxel remesh", "description": "Click another object: it is joined into the one you sculpt, then both are remeshed as one, at the finest voxel size of the two.", "programmingLanguage": "Python", "url": "https://jaipasdblazz.github.io/BananaDeck/scripts.html", "license": "https://creativecommons.org/licenses/by/4.0/", "author": {"@type": "Person", "name": "JaiPasDBlaZz"}, "isAccessibleForFree": true}}, {"@type": "ListItem", "position": 2, "item": {"@type": "SoftwareSourceCode", "name": "Add Mesh menu", "description": "Goes back to Object mode and opens the Add ▸ Mesh menu under the mouse, from any mode.", "programmingLanguage": "Python", "url": "https://jaipasdblazz.github.io/BananaDeck/scripts.html", "license": "https://creativecommons.org/licenses/by/4.0/", "author": {"@type": "Person", "name": "JaiPasDBlaZz"}, "isAccessibleForFree": true}}]}</script><!--/gallery:data-->
+</head>
+<body>
+<a href="#content" class="skip">Skip to content</a>
+
+<header class="topbar"><div class="wrap">
+<a class="brand" href="./"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="18" fill="#1E1720"/><g transform="translate(-6.5 -1.5) scale(1.09)"><path d="M20.5 10.8c1.7-1 4.3-.6 5 1.3l1.5 4.4C28.8 27 36 34.5 48.5 37c3.6.7 6.5 2.2 6.5 4.7 0 1.9-1.5 3.2-3.6 3.9C33.5 51.7 15.5 41.5 16.5 21.5c.1-2.2 1.2-3.8 2.2-5.3.9-1.4.2-4 1.8-5.4z" fill="#FFC145"/><path d="M16.5 21.5C15.5 41.5 33.5 51.7 51.4 45.6c2.1-.7 3.6-2 3.6-3.9 0-.5-.1-1-.4-1.4-1 1-2.5 1.5-4.3 1.8C35 44.3 21.5 36 19.3 19.5c-.2-1.3-.3-2.4-.2-3.9-1.2 1.7-2.5 3.5-2.6 5.9z" fill="#E59A1C"/></g></svg><span class="name">BananaDeck</span></a>
+<nav aria-label="Main">
+<button type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu-links"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="menu-open" d="M4 7h16M4 12h16M4 17h16"/><path class="menu-close" d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div id="menu-links" class="menu-links"><a href="./#benefits">What it does</a><a href="./#install">Install</a><a href="packs.html">Packs</a><a href="pages.html">Pages</a><a href="scripts.html" aria-current="page">Scripts</a><a href="./#community">Community</a><a href="./#faq">FAQ</a><button type="button" id="lang" lang="fr" data-i18n-off hidden>Français</button></div>
+<a class="nav-dl" href="./#install">Download</a>
+<a data-give class="nav-coffee" href="https://buymeacoffee.com/JaiPasDBlaZz" target="_blank" rel="noopener" title="Buy me a coffee"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M9 5V3M13 5V3"/></svg><span>Buy me a coffee<span class="vh"> (opens in a new tab)</span></span></a>
+</nav>
+</div></header>
+
+<main id="content">
+
+<section class="packs-top scripts-top" aria-labelledby="h-scripts"><div class="wrap">
+<h1 id="h-scripts"><small class="kicker">Free Python scripts for Blender</small>One key, one script.</h1>
+<p class="lead">Blender can run a Python file from a <strong>Run custom script</strong> key. Here are the scripts of the shared pages and those the community wrote: read every line, then take the ones you like.</p>
+<p class="jump"><a class="btn" href="pages.html">Looking for full pages?</a></p>
+</div></section>
+
+<section class="gallery shared-pages" id="scripts" aria-labelledby="h-find"><div class="wrap">
+<h2 id="h-find" class="vh">Python scripts for Blender</h2>
+<form id="filters" class="filters" role="search" aria-label="Find scripts">
+<label class="find"><span class="vh">Search</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM20 20l-4-4"/></svg><input type="search" name="q" placeholder="Search: remesh, origin, menu…" autocomplete="off"></label>
+<fieldset><legend>Where it comes from</legend><div class="chips"><label class="chip"><input type="radio" name="source" value="" checked><span>Everything</span></label><label class="chip"><input type="radio" name="source" value="pages"><span>From shared pages</span></label><label class="chip"><input type="radio" name="source" value="community"><span>From the community</span></label></div></fieldset>
+</form>
+<p id="scripts-count" class="fine" role="status" aria-live="polite"></p>
+<ul id="script-list" class="script-list"><!--gallery:cards--><li class="script" id="sculpt-workflow-joinandvoxelfromsculpt"><div class="code-peek"><pre class="code" data-i18n-off><span class="l">import bpy</span><span class="l">import numpy as np</span><span class="l">from bpy_extras import view3d_utils</span><span class="l"> </span><span class="l"># Safety floor for the voxel size (in the active object's local units).</span><span class="l">MIN_VOXEL_SIZE = 0.002</span><span class="l"> </span><span class="l"> </span><span class="l">def average_edge_length(obj, to_space):</span></pre><span class="cover-more">Read the 134 lines</span></div><div class="pack-text"><p class="pack-tags"><span class="is-profile">From the pages Sculpt Workflow</span><span>Works on its own</span></p><h3>Join and voxel remesh</h3><p>Click another object: it is joined into the one you sculpt, then both are remeshed as one, at the finest voxel size of the two.</p><p class="pack-facts"><span class="pack-by"><img src="assets/people/jaipasdblazz.webp" alt="" width="22" height="22" loading="lazy"><span>By JaiPasDBlaZz</span></span><span>Blender 5.3</span><span>CC BY 4.0</span></p></div><div class="script-get"><a class="btn" href="scripts/sculpt-workflow/JoinAndVoxelFromSculpt.py">Read the script</a><a class="btn primary" href="scripts/sculpt-workflow/JoinAndVoxelFromSculpt.py" download="JoinAndVoxelFromSculpt.py">Download .py</a></div></li><li class="script" id="sculpt-workflow-add_mesh_menu"><div class="code-peek"><pre class="code" data-i18n-off><span class="l">import bpy</span><span class="l"> </span><span class="l"># Back to Object Mode (needs an active object to switch from another mode)</span><span class="l">if bpy.context.mode != 'OBJECT' and bpy.context.active_object:</span><span class="l">    bpy.ops.object.mode_set(mode='OBJECT')</span><span class="l"> </span><span class="l"># Open the Add &gt; Mesh menu under the mouse</span><span class="l">bpy.ops.wm.call_menu(name="VIEW3D_MT_mesh_add")</span></pre><span class="cover-more">Read the 8 lines</span></div><div class="pack-text"><p class="pack-tags"><span class="is-profile">From the pages Sculpt Workflow</span><span>Works on its own</span></p><h3>Add Mesh menu</h3><p>Goes back to Object mode and opens the Add ▸ Mesh menu under the mouse, from any mode.</p><p class="pack-facts"><span class="pack-by"><img src="assets/people/jaipasdblazz.webp" alt="" width="22" height="22" loading="lazy"><span>By JaiPasDBlaZz</span></span><span>Blender 5.3</span><span>CC BY 4.0</span></p></div><div class="script-get"><a class="btn" href="scripts/sculpt-workflow/add_mesh_menu.py">Read the script</a><a class="btn primary" href="scripts/sculpt-workflow/add_mesh_menu.py" download="add_mesh_menu.py">Download .py</a></div></li><!--/gallery:cards--></ul>
+<div id="scripts-none" class="none" hidden><h3>Nothing here yet.</h3><p>No script matches this search. You wrote one you use every day? Yours can be the first.</p><p class="make-links"><button type="button" class="btn" id="filters-reset">Show every script</button><a class="btn primary" href="#share">Share your script</a></p></div>
+<noscript><p class="fine">The search and the reader need JavaScript. The scripts are also on <a href="https://github.com/JaiPasDBlaZz/jaipasdblazz.github.io/tree/main/BananaDeck/scripts">GitHub</a>.</p></noscript>
+</div></section>
+
+<section class="packs-how" aria-labelledby="h-use"><div class="wrap">
+<h2 id="h-use">Two ways to use one.</h2>
+<ol class="how">
+<li><h3>On a key, with BananaDeck</h3><p>Download the <code data-i18n-off>.py</code> file and keep it where you like. Put a <strong>Run custom script</strong> key on your Stream Deck and choose the file: one press runs it in Blender.</p></li>
+<li><h3>On its own, in Blender</h3><p>No Stream Deck needed. Open the <strong>Scripting</strong> workspace, paste the script in the Text Editor and click <strong>Run Script</strong>.</p></li>
+</ol>
+<p class="fine">A script can do anything Blender can do. Every script on this page was read line by line before it was added, and you can read it here too before you run it.</p>
+</div></section>
+
+<section class="packs-make" id="share" aria-labelledby="h-share"><div class="wrap make-grid">
+<div><h2 id="h-share">Share your scripts.</h2>
+<p class="lead">A script that saves you ten clicks a day will save them for everyone.</p></div>
+<ol class="make">
+<li><h3>Write it</h3><p>Keep it to one thing, in a <code data-i18n-off>.py</code> file with a first comment that says what.</p></li>
+<li><h3>Try it on a key</h3><p>Run it from a <strong>Run custom script</strong> key, in the mode it is made for.</p></li>
+<li><h3>Send the file</h3><p>Post it on <a href="https://discord.gg/JpmWuTXefY" target="_blank" rel="noopener">our Discord<span class="vh"> (opens in a new tab)</span></a>. Once read and checked, it joins this page with your name.</p></li>
+</ol>
+<p class="make-links"><a class="btn primary" href="https://github.com/JaiPasDBlaZz/jaipasdblazz.github.io/blob/main/community-scripts/README.md">How to share a script</a><a class="btn" href="https://discord.gg/JpmWuTXefY" target="_blank" rel="noopener">Propose a script<span class="vh"> (opens in a new tab)</span></a></p>
+<p class="fine">Scripts on this page are shared under the CC BY 4.0 license: free to use and change, with the name of their author. A script that reaches the network, or touches files outside Blender, is refused.</p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap"><span>Made with love <a href="https://forum.blender.org/u/cyanurzz/summary" target="_blank" rel="noopener">since 2023<span class="vh"> (proof on the Blender forum, opens in a new tab)</span></a>, released in 2026, by <a href="https://github.com/JaiPasDBlaZz">JaiPasDBlaZz</a></span><span>BananaDeck is an independent project, not affiliated with the Blender Foundation or Elgato.</span></div></footer>
+</body>
+</html>

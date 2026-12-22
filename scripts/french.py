@@ -24,7 +24,7 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent / 'BananaDeck'
 ADDRESS = 'https://jaipasdblazz.github.io/BananaDeck/'
-PAGES = ['index.html', 'packs.html', 'pages.html']
+PAGES = ['index.html', 'packs.html', 'pages.html', 'scripts.html']
 PIECE = re.compile(r'(<!--.*?-->|<script\b.*?</script>|<style\b.*?</style>|<[^>]+>)', re.S)
 SAID = ('aria-label', 'aria-roledescription', 'title')  # the attributes i18n.js translates
 
@@ -77,7 +77,7 @@ def french(page, words):
         # The links between the pages stay in French; an anchor stays on this page in spite of the base.
         piece = re.sub(r'(\shref=")#', lambda m: m[1] + here + '#', piece)
         piece = re.sub(r'(\shref=")\./(#[^"]*)?(")', lambda m: m[1] + 'fr/' + (m[2] or '') + m[3], piece)
-        piece = re.sub(r'(\shref=")(packs|pages)\.html', lambda m: m[1] + 'fr/' + m[2] + '.html', piece)
+        piece = re.sub(r'(\shref=")(packs|pages|scripts)\.html', lambda m: m[1] + 'fr/' + m[2] + '.html', piece)
         out.append(piece)
     text = ''.join(out)
 

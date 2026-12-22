@@ -13,9 +13,12 @@ alone.
 | `BlueBerry/` | the BlueBerry website, published as it is at <https://jaipasdblazz.github.io/BlueBerry/> |
 | `packs/` | icon packs of the community, see [packs/README.md](packs/README.md) |
 | `pages/` | pages shared by the community, see [pages/README.md](pages/README.md) |
+| `community-scripts/` | Python scripts shared by the community, and the words shown for every script, see [community-scripts/README.md](community-scripts/README.md) |
+| `BananaDeck/scripts/` | gallery of the scripts, those of the shared pages and those of the community, written by `scripts/scripts_gallery.py` |
 | `gallery/` | builds the galleries from `packs/`, `pages/` and the packs that come with the plugin |
 | `scripts/people.py` | writes the contributors and the supporters on the community cards of BananaDeck |
-| `scripts/gallery_html.py` | writes the cards of the galleries in `packs.html` and `pages.html`, for search engines and visitors without scripts |
+| `scripts/scripts_gallery.py` | builds the gallery of the Scripts page from the shared pages and `community-scripts/` |
+| `scripts/gallery_html.py` | writes the cards of the galleries in `packs.html`, `pages.html` and `scripts.html`, for search engines and visitors without scripts |
 | `scripts/french.py` | writes the French copies of the BananaDeck pages in `BananaDeck/fr/`, from `BananaDeck/lang/fr.json` |
 | `scripts/stamp.py` | marks the scripts and style sheets of the published pages with their content, so a browser never pairs a new page with an old script |
 | `scripts/sitemap.py` | writes the sitemap of both sites when they are published |
@@ -57,7 +60,8 @@ out next to this one (`../BananaDeck`). After adding or removing a pack or share
 ```bash
 cargo run --manifest-path gallery/Cargo.toml    # writes BananaDeck/packs/ and BananaDeck/pages/
 cargo test --manifest-path gallery/Cargo.toml   # the galleries match their sources
-python3 scripts/gallery_html.py --write         # the cards in the HTML of the two pages
+python3 scripts/scripts_gallery.py --write      # the scripts of the pages and of the community, in BananaDeck/scripts/
+python3 scripts/gallery_html.py --write         # the cards in the HTML of the three pages
 ```
 
 Run both again when the built-in icons of the plugin change.
