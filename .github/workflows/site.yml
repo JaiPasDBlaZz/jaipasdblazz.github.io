@@ -14,6 +14,9 @@
 # in the copy of the page. The secrets CONTRIBUTORS_TOKEN (a token that can read the plugin's
 # repository) and PATREON_TOKEN are optional: without one, its people are left out. The people who
 # gave on Buy me a coffee are kept by hand in scripts/supporters.txt.
+#
+# Last, scripts/check.py checks the links and the HTML of what is about to be published: nothing is
+# published when it finds an error.
 name: Website
 
 on:
@@ -27,6 +30,7 @@ on:
       - scripts/sitemap.py
       - scripts/french.py
       - scripts/stamp.py
+      - scripts/check.py
       - scripts/people-hidden.txt
       - scripts/supporters.txt
       - root/**
@@ -72,6 +76,9 @@ jobs:
           python3 scripts/sitemap.py _published/sitemap.xml
           python3 scripts/stamp.py _published
           touch _published/.nojekyll
+      # One error, a link to a file that is not there or a page that is not sound HTML, and nothing is published.
+      - name: Check the links and the HTML
+        run: python3 scripts/check.py _published --online
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _published

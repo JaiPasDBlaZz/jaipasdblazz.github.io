@@ -22,6 +22,7 @@ alone.
 | `scripts/french.py` | writes the French copies of the BananaDeck pages in `BananaDeck/fr/`, from `BananaDeck/lang/fr.json` |
 | `scripts/stamp.py` | marks the scripts and style sheets of the published pages with their content, so a browser never pairs a new page with an old script |
 | `scripts/sitemap.py` | writes the sitemap of both sites when they are published |
+| `scripts/check.py` | checks the links and the HTML of both sites; the workflow publishes nothing when it finds an error |
 | `root/` | the pages at the root of the address, which send the visitor to BananaDeck, and `robots.txt` |
 | `.github/workflows/site.yml` | publishes both sites on GitHub Pages |
 
@@ -51,6 +52,15 @@ the card is on the site. Its secrets are optional, a missing one leaves its peop
 
 - `CONTRIBUTORS_TOKEN`: a token that can read the plugin's repository, for its contributors;
 - `PATREON_TOKEN`: Patreon.
+
+Last, `scripts/check.py` reads every page that is about to be published: a link, an image or an
+anchor that names something the site does not have, or a page that is not sound HTML, and nothing
+is published. An outside address that answers “not found” stops it too; one that does not answer
+is only a warning. Run it before a push:
+
+```bash
+python3 scripts/check.py --online
+```
 
 ## Galleries
 
