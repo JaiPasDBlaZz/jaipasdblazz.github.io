@@ -1,0 +1,79 @@
+# Publishes the two websites, the `BananaDeck/` and `BlueBerry/` folders as they are, on GitHub
+# Pages.
+#
+# This repository is named jaipasdblazz.github.io, so what it publishes is served from the root of
+# that address: each folder is a site, at jaipasdblazz.github.io/BananaDeck/ and
+# jaipasdblazz.github.io/BlueBerry/. The root itself only sends the visitor to BananaDeck.
+#
+# On a push to main that changes a site, and by hand from the Actions tab: a push is how a
+# version of the sites is released. Nothing else starts it, neither a clock nor another
+# repository: the download links point to the latest GitHub releases, a new release needs
+# nothing here. Pages must be set to "GitHub Actions" in the settings of the repository.
+#
+# Before it publishes, scripts/people.py writes the cards of the contributors and the supporters
+# in the copy of the page. The secrets CONTRIBUTORS_TOKEN (a token that can read the plugin's
+# repository) and PATREON_TOKEN are optional: without one, its people are left out. The people who
+# gave on Buy me a coffee are kept by hand in scripts/supporters.txt.
+name: Website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - BananaDeck/**
+      - BlueBerry/**
+      - scripts/people.py
+      - scripts/gallery_html.py
+      - scripts/sitemap.py
+      - scripts/french.py
+      - scripts/stamp.py
+      - scripts/people-hidden.txt
+      - scripts/supporters.txt
+      - root/**
+      - .github/workflows/site.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One publication at a time, and one that started is left to finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish the sites
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the sitemap dates each page by its last commit
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Write the cards of the galleries in their pages
+        run: python3 scripts/gallery_html.py --write
+      - name: Write the cards of the people who help
+        run: python3 scripts/people.py --write
+        env:
+          CONTRIBUTORS_TOKEN: ${{ secrets.CONTRIBUTORS_TOKEN }}
+          PATREON_TOKEN: ${{ secrets.PATREON_TOKEN }}
+      - name: Write the French copies of the pages
+        run: python3 scripts/french.py --write
+      - name: Put the sites together
+        run: |
+          mkdir _published
+          cp -R BananaDeck BlueBerry _published/
+          cp root/index.html root/404.html root/robots.txt _published/
+          python3 scripts/sitemap.py _published/sitemap.xml
+          python3 scripts/stamp.py _published
+          touch _published/.nojekyll
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _published
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

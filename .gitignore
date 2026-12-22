@@ -1,0 +1,5 @@
+# Gallery generator
+/gallery/target
+# Photos of contributors, copied by scripts/people.py --write
+/BananaDeck/assets/people/gh-*
+__pycache__/

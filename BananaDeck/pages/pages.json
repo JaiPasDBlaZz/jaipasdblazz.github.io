@@ -1,0 +1,391 @@
+[
+  {
+    "author": "JaiPasDBlaZz",
+    "blender": "5.3",
+    "columns": 8,
+    "deck": "XL",
+    "description": "The pages JaiPasDBlaZz works with: 41 pages, one per mode and editor, and one for the Sculpt mask tools. 9 are full, from Object mode to the Shader Editor; the others hold the shared keys and wait for yours.",
+    "file": "bananadeck-full-profile.streamDeckProfile",
+    "id": "bananadeck-full-profile",
+    "license": "CC BY 4.0",
+    "name": "BananaDeck full profile",
+    "opendeck": {
+      "file": "bananadeck-full-profile-opendeck.zip",
+      "folder": "BananaDeck full profile",
+      "size": 59074
+    },
+    "pages": [
+      {
+        "keys": 23,
+        "kind": "modeling",
+        "name": "Object",
+        "number": 0,
+        "words": "add del delete esc flip front left_alt left_ctrl left_shift numpad_1 numpad_3 numpad_7 numpad_9 object.duplicate_move redo right s save shift top transform.resize transform.rotate transform.translate undo view3d.toggle_xray view3d_mt_add x y z"
+      },
+      {
+        "keys": 26,
+        "kind": "modeling",
+        "name": "Edit",
+        "number": 1,
+        "words": "add del delete esc flip front left_alt left_ctrl left_shift mesh.bevel mesh.loopcut numpad_1 numpad_3 numpad_7 numpad_9 numpad_minus numpad_plus redo right s save shift top transform.resize transform.rotate transform.translate undo view3d.toggle_xray view3d_mt_add x y z zoom in zoom out"
+      },
+      {
+        "keys": 31,
+        "kind": "sculpt-paint",
+        "name": "Sculpt",
+        "number": 2,
+        "words": "clay strips clear crease sharp draw flip front grab i inflate/deflate invert left_alt left_ctrl left_shift m mask mesh numpad_1 numpad_3 numpad_7 numpad_9 object.voxel_remesh object.voxel_size_edit pinch/magnify redo right s save scrape/fill screen.screen_full_area sculpt select shift size smooth strength top undo view3d.select view3d.view_selected z"
+      },
+      {
+        "keys": 9,
+        "kind": "modeling",
+        "name": "Pose",
+        "number": 3,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "sculpt-paint",
+        "name": "Weight",
+        "number": 4,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "sculpt-paint",
+        "name": "Vertex",
+        "number": 5,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "sculpt-paint",
+        "name": "Texture",
+        "number": 6,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 21,
+        "kind": "grease-pencil",
+        "name": "GP Draw",
+        "number": 7,
+        "words": "airbrush eraser hard eraser soft eraser stroke esc gpencil.straight_stroke gpencil.tool_wheel gpencil.viewport_layer_nav_osd ink pen left_alt left_ctrl left_shift marker bold nav layer paint_grease_pencil redo s save screen.screen_full_area shift size strength undo z"
+      },
+      {
+        "keys": 10,
+        "kind": "grease-pencil",
+        "name": "GP Edit",
+        "number": 8,
+        "words": "esc left_alt left_ctrl left_shift paint_grease_pencil redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "grease-pencil",
+        "name": "GP Sculpt",
+        "number": 9,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "grease-pencil",
+        "name": "GP Vertex",
+        "number": 10,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "grease-pencil",
+        "name": "GP Weight",
+        "number": 11,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "modeling",
+        "name": "Particles",
+        "number": 12,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 21,
+        "kind": "nodes",
+        "name": "Geometry Nodes",
+        "number": 13,
+        "words": "a add collapse d delete dissolve duplicate esc f frame g group h hide sockets home j left_alt left_ctrl left_shift link m move mute redo s save shift undo view all x z"
+      },
+      {
+        "keys": 21,
+        "kind": "nodes",
+        "name": "Shader",
+        "number": 14,
+        "words": "a add collapse d delete dissolve duplicate esc f frame g group h hide sockets home j left_alt left_ctrl left_shift link m move mute redo s save shift undo view all x z"
+      },
+      {
+        "keys": 21,
+        "kind": "nodes",
+        "name": "Compositor",
+        "number": 15,
+        "words": "a add collapse d delete dissolve duplicate esc f frame g group h hide sockets home j left_alt left_ctrl left_shift link m move mute redo s save shift undo view all x z"
+      },
+      {
+        "keys": 21,
+        "kind": "nodes",
+        "name": "Texture Nodes",
+        "number": 16,
+        "words": "a add collapse d delete dissolve duplicate esc f frame g group h hide sockets home j left_alt left_ctrl left_shift link m move mute redo s save shift undo view all x z"
+      },
+      {
+        "keys": 9,
+        "kind": "image-video",
+        "name": "Image",
+        "number": 17,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "image-video",
+        "name": "UV",
+        "number": 18,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "image-video",
+        "name": "Sequencer",
+        "number": 19,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "image-video",
+        "name": "Movie Clip",
+        "number": 20,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "animation",
+        "name": "Dope Sheet",
+        "number": 21,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "animation",
+        "name": "Timeline",
+        "number": 22,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "animation",
+        "name": "Graph",
+        "number": 23,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "animation",
+        "name": "Drivers",
+        "number": 24,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "animation",
+        "name": "NLA",
+        "number": 25,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "editors",
+        "name": "Text",
+        "number": 26,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "editors",
+        "name": "Console",
+        "number": 27,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "editors",
+        "name": "Info",
+        "number": 28,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "editors",
+        "name": "Outliner",
+        "number": 29,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "editors",
+        "name": "Properties",
+        "number": 30,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "editors",
+        "name": "File Browser",
+        "number": 31,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "editors",
+        "name": "Asset Browser",
+        "number": 32,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "editors",
+        "name": "Spreadsheet",
+        "number": 33,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "editors",
+        "name": "Preferences",
+        "number": 34,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "animation",
+        "name": "Action",
+        "number": 35,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "animation",
+        "name": "Shape Key",
+        "number": 36,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "animation",
+        "name": "Grease Pencil",
+        "number": 37,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "animation",
+        "name": "Mask",
+        "number": 38,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "animation",
+        "name": "Cache File",
+        "number": 39,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 32,
+        "kind": "other",
+        "name": "Sculpt Mask",
+        "number": 40,
+        "words": "a back box builtin.box_mask builtin.brush builtin.lasso_mask builtin.line_mask builtin.polyline_mask cavity clear contrast + contrast − expand extract fill grow i invert lasso left_alt left_ctrl left_shift line m mask paint.mask_flood_fill polyline redo s save screen.screen_full_area sculpt sculpt.mask_filter sculpt.mask_from_cavity sculpt.paint_mask_extract sculpt.paint_mask_slice sharpen shift show shrink size slice smooth strength undo view3d.view_selected z"
+      }
+    ],
+    "photo": "assets/people/jaipasdblazz.webp",
+    "profile": true,
+    "rows": 4,
+    "scripts": 0,
+    "size": 52713
+  },
+  {
+    "author": "JaiPasDBlaZz",
+    "blender": "5.3",
+    "columns": 8,
+    "deck": "XL",
+    "description": "Eight pages to block out and sculpt: Object, Edit, Sculpt and GP Draw are full, with a key that joins the object you click and remeshes. The other Grease Pencil pages hold the shared keys.",
+    "file": "sculpt-workflow.streamDeckProfile",
+    "id": "sculpt-workflow",
+    "license": "CC BY 4.0",
+    "name": "Sculpt Workflow",
+    "opendeck": {
+      "file": "sculpt-workflow-opendeck.zip",
+      "folder": "Sculpt Workflow",
+      "size": 147506
+    },
+    "pages": [
+      {
+        "keys": 31,
+        "kind": "modeling",
+        "name": "Object",
+        "number": 0,
+        "words": "add apply s&r del delete esc flip front left_alt left_ctrl left_shift numpad_1 numpad_3 numpad_7 numpad_9 object.duplicate_move object.transform_apply redo right s save shift top transform.resize transform.rotate transform.translate undo view3d.toggle_xray view3d_mt_add x y z"
+      },
+      {
+        "keys": 26,
+        "kind": "modeling",
+        "name": "Edit",
+        "number": 1,
+        "words": "add del delete esc flip front left_alt left_ctrl left_shift mesh.bevel mesh.loopcut numpad_1 numpad_3 numpad_7 numpad_9 numpad_minus numpad_plus redo right s save shift top transform.resize transform.rotate transform.translate undo view3d.toggle_xray view3d_mt_add x y z zoom in zoom out"
+      },
+      {
+        "keys": 31,
+        "kind": "sculpt-paint",
+        "name": "Sculpt",
+        "number": 2,
+        "words": "clay strips clear crease sharp draw flip front grab i inflate/deflate invert left_alt left_ctrl left_shift m mask mesh numpad_1 numpad_3 numpad_7 numpad_9 object.voxel_remesh object.voxel_size_edit pinch/magnify redo right s save scrape/fill screen.screen_full_area sculpt shift size smooth strength top undo view3d.view_selected z"
+      },
+      {
+        "keys": 21,
+        "kind": "grease-pencil",
+        "name": "GP Draw",
+        "number": 7,
+        "words": "airbrush eraser hard eraser soft eraser stroke esc gpencil.straight_stroke gpencil.tool_wheel gpencil.viewport_layer_nav_osd ink pen left_alt left_ctrl left_shift marker bold nav layer paint_grease_pencil redo s save screen.screen_full_area shift size strength undo z"
+      },
+      {
+        "keys": 10,
+        "kind": "grease-pencil",
+        "name": "GP Edit",
+        "number": 8,
+        "words": "esc left_alt left_ctrl left_shift paint_grease_pencil redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "grease-pencil",
+        "name": "GP Sculpt",
+        "number": 9,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "grease-pencil",
+        "name": "GP Vertex",
+        "number": 10,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      },
+      {
+        "keys": 9,
+        "kind": "grease-pencil",
+        "name": "GP Weight",
+        "number": 11,
+        "words": "esc left_alt left_ctrl left_shift redo s save shift undo z"
+      }
+    ],
+    "photo": "assets/people/jaipasdblazz.webp",
+    "profile": true,
+    "rows": 4,
+    "scripts": 2,
+    "size": 143053
+  }
+]

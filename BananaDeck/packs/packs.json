@@ -1,0 +1,26 @@
+[
+  {
+    "author": "JaiPasDBlaZz",
+    "description": "The built-in icons in the two yellows of the logo.",
+    "file": "banana.zip",
+    "icons": 173,
+    "id": "banana",
+    "included": true,
+    "license": "CC BY 4.0",
+    "name": "Banana",
+    "photo": "assets/people/jaipasdblazz.webp",
+    "size": 49733
+  },
+  {
+    "author": "JaiPasDBlaZz",
+    "description": "Thick lines and tinted shapes, in the color of each key. Easier to read from far away.",
+    "file": "bold.zip",
+    "icons": 147,
+    "id": "bold",
+    "included": false,
+    "license": "CC BY 4.0",
+    "name": "Bold",
+    "photo": "assets/people/jaipasdblazz.webp",
+    "size": 42142
+  }
+]

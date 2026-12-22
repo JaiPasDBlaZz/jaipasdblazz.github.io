@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>BananaDeck: the free Stream Deck plugin for Blender</title>
+<meta name="description" content="Your Stream Deck follows you in Blender: start sculpting and your brushes are on the keys. Free and open source, for Windows, macOS and Linux.">
+<link rel="canonical" href="https://jaipasdblazz.github.io/BananaDeck/">
+<link rel="alternate" hreflang="en" href="https://jaipasdblazz.github.io/BananaDeck/">
+<link rel="alternate" hreflang="fr" href="https://jaipasdblazz.github.io/BananaDeck/fr/">
+<link rel="alternate" hreflang="x-default" href="https://jaipasdblazz.github.io/BananaDeck/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BananaDeck">
+<meta property="og:url" content="https://jaipasdblazz.github.io/BananaDeck/">
+<meta property="og:title" content="BananaDeck: the free Stream Deck plugin for Blender">
+<meta property="og:description" content="Your Stream Deck follows you in Blender: start sculpting and your brushes are on the keys. Free and open source, for Windows, macOS and Linux.">
+<meta property="og:image" content="https://jaipasdblazz.github.io/BananaDeck/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BananaDeck: stop hunting for shortcuts, just create. A banana on a key.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preload" href="fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="menu.js" defer></script>
+<script src="icons.js" defer></script>
+<script src="i18n.js" defer></script>
+<script src="deck.js" defer></script>
+<script src="hands.js" defer></script>
+<script src="start.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "BananaDeck", "url": "https://jaipasdblazz.github.io/BananaDeck/", "image": "https://jaipasdblazz.github.io/BananaDeck/assets/share.png", "description": "Your Stream Deck follows you in Blender: start sculpting and your brushes are on the keys. Free and open source, for Windows, macOS and Linux.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Windows, macOS, Linux", "softwareRequirements": "Blender 5.0 or later; Elgato Stream Deck app 6.6 or later, or OpenDeck on Linux", "downloadUrl": "https://github.com/JaiPasDBlaZz/BananaDeck/releases/latest/download/BananaDeck-addon.zip", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "JaiPasDBlaZz", "url": "https://github.com/JaiPasDBlaZz"}, "sameAs": ["https://github.com/JaiPasDBlaZz/BananaDeck"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "BananaDeck", "alternateName": "BananaDeck for Blender", "url": "https://jaipasdblazz.github.io/BananaDeck/", "inLanguage": ["en", "fr"]}</script>
+</head>
+<body>
+<a href="#content" class="skip">Skip to content</a>
+
+<header class="topbar"><div class="wrap">
+<a class="brand" href="#top"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="18" fill="#1E1720"/><g transform="translate(-6.5 -1.5) scale(1.09)"><path d="M20.5 10.8c1.7-1 4.3-.6 5 1.3l1.5 4.4C28.8 27 36 34.5 48.5 37c3.6.7 6.5 2.2 6.5 4.7 0 1.9-1.5 3.2-3.6 3.9C33.5 51.7 15.5 41.5 16.5 21.5c.1-2.2 1.2-3.8 2.2-5.3.9-1.4.2-4 1.8-5.4z" fill="#FFC145"/><path d="M16.5 21.5C15.5 41.5 33.5 51.7 51.4 45.6c2.1-.7 3.6-2 3.6-3.9 0-.5-.1-1-.4-1.4-1 1-2.5 1.5-4.3 1.8C35 44.3 21.5 36 19.3 19.5c-.2-1.3-.3-2.4-.2-3.9-1.2 1.7-2.5 3.5-2.6 5.9z" fill="#E59A1C"/></g></svg><span class="name">BananaDeck</span></a>
+<nav aria-label="Main">
+<button type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu-links"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="menu-open" d="M4 7h16M4 12h16M4 17h16"/><path class="menu-close" d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div id="menu-links" class="menu-links"><a href="#benefits">What it does</a><a href="#install">Install</a><a href="packs.html">Packs</a><a href="pages.html">Pages</a><a href="#community">Community</a><a href="#faq">FAQ</a><button type="button" id="lang" lang="fr" data-i18n-off hidden>Français</button></div>
+<a class="nav-dl" href="#install">Download</a>
+<a data-give class="nav-coffee" href="https://buymeacoffee.com/JaiPasDBlaZz" target="_blank" rel="noopener" title="Buy me a coffee"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M9 5V3M13 5V3"/></svg><span>Buy me a coffee<span class="vh"> (opens in a new tab)</span></span></a>
+</nav>
+</div></header>
+
+<main id="content">
+
+<section class="hero" id="top" aria-labelledby="h-top">
+<div class="hero-canvas" id="scene" aria-hidden="true"></div>
+<div class="wrap hero-grid">
+<div class="hero-text">
+<h1 id="h-top">Stop hunting for shortcuts. <span>Just create.</span></h1>
+<p><strong>BananaDeck is a free and open source Stream Deck plugin for Blender</strong>, under the GPL-3.0 license. The keys of your Elgato Stream Deck follow you: your brushes when you sculpt, your nodes in the Shader Editor.</p>
+<div class="cta"><a class="btn primary" href="https://github.com/JaiPasDBlaZz/BananaDeck/releases/latest/download/BananaDeck-addon.zip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download for free</a><a class="btn" href="#benefits">See what it does</a></div>
+<p class="fine">Blender 5.0+ on Windows, macOS and Linux</p>
+</div>
+<div class="stage" id="stage" role="img" aria-label="Animated demo: a Stream Deck changes its keys as Blender changes mode, then as the mouse moves to the Shader Editor"></div>
+</div>
+<div class="status-bar"><div class="wrap status">
+<button type="button" id="demo-toggle" class="demo-toggle" aria-label="Pause the demo" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path class="pause" d="M2 1h3v10H2zM7 1h3v10H7z"/><path class="play" d="M2.5 1v10l8-5z"/></svg></button>
+<span id="caption">You are modeling: your modeling keys are ready.</span>
+<span class="hint"><span class="wide">Click anywhere, press the keys, drag to look around</span><span class="narrow">Tap anywhere</span></span>
+</div></div>
+</section>
+
+<section class="benefits" id="benefits" aria-labelledby="h-benefits"><div class="wrap">
+<h2 id="h-benefits">Stay in the flow.</h2>
+<div class="window" role="group" aria-roledescription="carousel" aria-label="What BananaDeck does for you">
+<div class="tabbar"><div class="tabs"><button type="button" data-to="0" aria-current="true">It follows you</button><button type="button" data-to="1">Eyes on the model</button><button type="button" data-to="2">Made yours</button><button type="button" data-to="3">A head start</button></div>
+<div class="arrows"><button type="button" data-step="-1" aria-label="Previous"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-step="1" aria-label="Next"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+<div class="track" id="track">
+<article class="slide" id="follow" aria-label="It follows you">
+<div class="slide-text"><h3>The right keys are already there.</h3><p class="lead">Change mode, or move the mouse to another editor, and the deck turns to the page you need. You never switch profiles by hand.</p><ul class="proofs"><li data-keys="8"><h4>A page for each mode</h4><p>Object, Edit, Sculpt, Weight Paint, Grease Pencil and more.</p></li><li><h4>A page for each editor</h4><p>Hover the Shader Editor, Geometry Nodes or the Compositor, and their keys are there.</p></li><li data-keys="8,16,30,31"><h4>The basics never move</h4><p>Toggle mode, Shift, Undo and Redo keep their place on every page.</p></li></ul></div>
+<div class="slide-visual"><div class="pages-switch" role="group" aria-label="Preview a page"></div><div class="deck" data-deck="OBJECT" id="deck-follow"></div></div>
+</article>
+<article class="slide" id="eyes" aria-label="Eyes on the model">
+<div class="slide-text"><h3>Your eyes stay on the model.</h3><p class="lead">Pick a brush, set its size, change mode. No panel to open, no shortcut to remember.</p><ul class="proofs"><li data-keys="0,1,2,3,9,10,13,17,18"><h4>Live brush keys</h4><p>One press picks the brush. Its preview, size and strength stay up to date on the key while you paint.</p></li><li data-keys="26,27"><h4>Adjust with the mouse</h4><p>One press starts Blender’s own size, strength or angle adjustment, like the F key.</p></li><li data-keys="8"><h4>A real Tab key</h4><p>Toggle mode does what Tab does for you: Edit Mode, or the mode pie menu.</p></li><li><h4>Dials on the Stream Deck +</h4><p>Turn for brush size, frames or any Blender value.</p></li><li><h4>See what just ran</h4><p>An optional display in the 3D View shows what the deck did.</p></li></ul></div>
+<div class="slide-visual"><div class="deck" data-deck="SCULPT"></div></div>
+</article>
+<article class="slide" id="yours" aria-label="Made yours">
+<div class="slide-text"><h3>Your habits, one press away.</h3><p class="lead">Right-click almost anything in Blender and send it to a key. The pages are a starting point: move, change or replace what you like.</p><ul class="proofs"><li data-keys="0,4,12,13,14,18,26,27,28"><h4>Add to deck</h4><p>A banana marks a free key. Fill it with tools, properties, menus, brushes, materials, objects and node groups.</p></li><li data-keys="1,2,3,5,6"><h4>Any tool, menu or shortcut</h4><p>Put any Blender operator on a key, with the settings you want.</p></li><li data-keys="17"><h4>Your own scripts</h4><p>Pick a Python file or write one in the key’s settings. One undo takes back what it changed in Blender.</p></li><li><h4>Your pages stay yours</h4><p>An update never overwrites a page you changed.</p></li></ul></div>
+<div class="slide-visual"><div class="with-menu"><div class="deck" data-deck="CUSTOM"></div>
+<div class="ctx" role="img" aria-label="Blender’s right-click menu on a material, with Add to deck open on the list of slots"><div class="ctx-menu" aria-hidden="true"><span>Copy Data Path</span><span>Assign Shortcut</span><hr><span class="hot">Add to deck<i>▸</i></span></div><div class="ctx-menu sub" aria-hidden="true"><span class="hot">Next free</span><hr><span>Slot 1</span><span>Slot 2</span><span>Slot 3</span></div></div></div></div>
+</article>
+<article class="slide" id="ready" aria-label="A head start">
+<div class="slide-text"><h3>You never start from zero.</h3><p class="lead">41 pages come with it, one per mode and editor. Each has the basic keys and room for yours, and a full profile waits on the Pages page.</p><ul class="proofs"><li><h4>One button</h4><p>Install everything sets up the plugin and the pages. You see the plan before you confirm.</p></li><li><h4>Every Stream Deck</h4><p>XL, Standard, Mini, Plus and Neo. The pages adapt to your model.</p></li><li><h4>Every system</h4><p>Windows and macOS with the Elgato app, Linux with OpenDeck.</p></li></ul></div>
+<div class="slide-visual"><ol class="pagelist" id="pagelist" start="0"><li>Object</li><li>Edit</li><li>Sculpt</li><li>Pose</li><li>Weight Paint</li><li>Vertex Paint</li><li>Texture Paint</li><li>GP Draw</li><li>GP Edit</li><li>GP Sculpt</li><li>GP Vertex Paint</li><li>GP Weight Paint</li><li>Particle Edit</li><li>Geometry Nodes</li><li>Shader Editor</li><li>Compositor</li><li>Texture Nodes</li><li>Image Editor</li><li>UV Editor</li><li>Video Sequencer</li><li>Movie Clip</li><li>Dope Sheet</li><li>Timeline</li><li>Graph Editor</li><li>Drivers</li><li>NLA</li><li>Text Editor</li><li>Python Console</li><li>Info</li><li>Outliner</li><li>Properties</li><li>File Browser</li><li>Asset Browser</li><li>Spreadsheet</li><li>Preferences</li><li>Action</li><li>Shape Key</li><li>Grease Pencil</li><li>Mask</li><li>Cache File</li><li>Sculpt Mask</li></ol></div>
+</article>
+</div></div>
+</div></section>
+
+<section class="lefty" id="left-handed" aria-labelledby="h-lefty"><div class="wrap"><div class="lefty-card">
+<div class="lefty-text"><h2 id="h-lefty">Left-handed? No longer a problem.</h2>
+<p class="lead">Pen in the left hand, and every shortcut sits on the wrong side of the keyboard. Those who know, know.</p>
+<p>A deck has no side. Put it under your free hand, and all your keys come with it.</p></div>
+<div class="lefty-visual"><div class="pages-switch" id="hands" role="group" aria-label="Choose your hand"><button type="button" data-hand="left" aria-pressed="true">Left-handed</button><button type="button" data-hand="right" aria-pressed="false">Right-handed</button></div>
+<div class="desk" id="desk" role="img" aria-label="A desk seen from above: the pen on one side, the deck on the other"><div class="desk-tablet"><svg viewBox="0 0 100 70" aria-hidden="true"><path class="stroke" d="M16 50c10-22 18 6 28-10s12-14 20-6"/><path class="pen" d="M64 34 88 12"/></svg></div><div class="desk-deck" aria-hidden="true"><i class="k1"></i><i></i><i class="k2"></i><i></i><i class="k3"></i><i></i><i class="k4"></i><i></i><i class="k1"></i><i></i><i class="k2"></i><i></i><i></i><i class="k3"></i><i class="k4"></i></div></div></div>
+</div></div></section>
+
+<section class="install" id="install" aria-labelledby="h-install"><div class="wrap">
+<div class="install-grid">
+<div>
+<h2 id="h-install">Two steps, then create.</h2>
+<ol class="steps">
+<li><h3>Drag the addon into Blender</h3><p>Download the <code>.zip</code> and drop it onto the Blender window. Do not unzip it.</p>
+<a class="btn primary" href="https://github.com/JaiPasDBlaZz/BananaDeck/releases/latest/download/BananaDeck-addon.zip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download for free</a><span class="fine">Latest version, about 11 MB</span></li>
+<li><h3>Click “Install everything”</h3><p>It is in the addon preferences. Follow the steps, and that’s it: it works.</p></li>
+</ol>
+</div>
+<div class="prefs-side"><div class="prefs" role="img" aria-label="The addon preferences in Blender, with the Install everything button">
+<div class="prefs-head" aria-hidden="true">Preferences</div>
+<div class="prefs-body" aria-hidden="true"><div class="prefs-title"><i></i>BananaDeck</div>
+<ul><li class="ok">OpenDeck found *</li><li class="ok">Stream Deck XL detected</li><li>Plugin: will be installed</li><li>Blender pages: will be installed</li></ul>
+<div class="prefs-btn">Install everything</div></div>
+</div>
+<p class="fine">* Fully integrated with the Elgato Stream Deck app on Windows and macOS.</p></div>
+</div>
+<details class="more"><summary>Requirements, Linux, updates and manual install</summary>
+<div class="more-grid">
+<div><h3>Requirements</h3><p>Blender 5.0 or later. On Windows and macOS, the Elgato Stream Deck app 6.6 or later. On Linux, <a href="https://github.com/nekename/OpenDeck">OpenDeck</a>. No admin rights are asked.</p></div>
+<div><h3>First use</h3><p>Some keys press real keyboard keys. If macOS or Linux asks for permission, accept it, and keep Blender in front.</p></div>
+<div><h3>Systems</h3><p>Built and tested on Linux with <a href="https://github.com/nekename/OpenDeck">OpenDeck</a>, on KDE Plasma (Wayland) and Sway. It should work on most other desktops.</p><p>Fully implemented for the Elgato Stream Deck app on Windows and macOS, with automated tests on both.</p></div>
+<div><h3>Blender from Flathub</h3><p>It cannot find OpenDeck, so “Install everything” does not work there. Use Blender from <a href="https://www.blender.org/download/">blender.org</a> or your distribution, or <a href="https://github.com/JaiPasDBlaZz/BananaDeck#blender-from-flathub-flatpak">copy the plugin by hand</a>.</p></div>
+<div><h3>Updating</h3><p>Install the new version over the old one, and your pages are kept. With OpenDeck, do not remove the plugin first: that would erase its keys.</p></div>
+<div><h3>Manual install</h3><p><a href="https://github.com/JaiPasDBlaZz/BananaDeck/releases/latest/download/jaipasdblazz.banana-deck.streamDeckPlugin">Download the Stream Deck plugin alone</a> (about 11 MB). The addon is still needed in Blender.</p></div>
+<div><h3 class="with-logo"><img src="blueberry.svg" alt="" width="24" height="24" loading="lazy">For developers</h3><p><a href="https://github.com/JaiPasDBlaZz/BlueBerry/releases/latest/download/BlueBerry.zip">BlueBerry</a> (about 110 KB) is the same addon without the Stream Deck part, to drive Blender from your own tool. Install one or the other, not both.</p><p><a href="../BlueBerry/">BlueBerry documentation</a></p></div>
+</div></details>
+</div></section>
+
+<section class="community" id="community" aria-labelledby="h-community">
+<div class="crew" id="crew"><div class="wrap crew-head"><h2 id="h-community">You know things we don’t.</h2>
+<button type="button" class="crew-toggle" aria-label="Pause the messages and the contributors" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path class="pause" d="M2 1h3v10H2zM7 1h3v10H7z"/><path class="play" d="M2.5 1v10l8-5z"/></svg></button></div>
+<!-- One line per person: photo in assets/people (96 x 96), name, what they bring. "You?" lines are open places.
+     Between the people:a and people:b marks, scripts/people.py writes the contributors and the supporters when the site is published. -->
+<h3 class="vh" id="h-crew">People who help BananaDeck, and open places</h3>
+<div class="crew-view"><ul class="crew-list" aria-labelledby="h-crew"><li><img src="assets/people/jaipasdblazz.webp" alt="" width="44" height="44" loading="lazy"><span><strong>JaiPasDBlaZz</strong>Owner and maintainer</span></li><!--people:a--><!--/people:a--><li class="open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4a2.500 2.500 0 1 0 0 5a2.500 2.500 0 1 0 0-5zM18 15a2.500 2.500 0 1 0 0 5a2.500 2.500 0 1 0 0-5zM8 8.500l8 7.500"/></svg><span><strong>You?</strong>Rigging</span></li><li class="open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 9-7 9-7-9z"/></svg><span><strong>You?</strong>Animation</span></li><li class="open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg><span><strong>You?</strong>Video editing</span></li><li class="open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7v6H3zM14 13h7v6h-7zM10 8h2a2 2 0 0 1 2 2v6"/></svg><span><strong>You?</strong>Nodes and shaders</span></li><li class="open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span><strong>You?</strong>Code</span></li></ul></div>
+<div class="crew-view back"><ul class="crew-list" aria-labelledby="h-crew"><!--people:b--><!--/people:b--><li class="open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c4-4 6-9 9-9s3 7 9 3"/></svg><span><strong>You?</strong>Icons</span></li><li class="open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg><span><strong>You?</strong>Tutorials</span></li><li class="open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg><span><strong>You?</strong>Translations</span></li><li class="open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span><strong>You?</strong>Testing</span></li><li class="open" data-give><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M9 5V3M13 5V3"/></svg><span><strong>You?</strong>Coffee</span></li></ul></div></div>
+<div class="wrap together">
+<div class="pitch"><h3>Open source is not only code or money. It is everything you know and share.</h3>
+<p>None of us masters all of Blender. Pros, hobbyists, teachers: we each know one corner of it by heart. When we share our pages for that corner, everyone who works like us gets a deck that fits.</p>
+<p>You write code? Start with the <a href="https://github.com/JaiPasDBlaZz/BananaDeck/blob/main/CONTRIBUTING.md">contribution guide</a>.</p>
+<p class="ask">Got a problem, or want to help us?</p>
+<div class="cta"><a class="btn dark" href="https://discord.gg/JpmWuTXefY" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/></svg>Join the Discord<span class="vh"> (opens in a new tab)</span></a><a data-give class="btn" href="https://buymeacoffee.com/JaiPasDBlaZz" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M9 5V3M13 5V3"/></svg>Buy me a coffee<span class="vh"> (opens in a new tab)</span></a></div></div>
+<div class="chat"><h3 class="vh" id="h-asks">What we would like to learn from you</h3>
+<ul class="asks" id="asks" aria-labelledby="h-asks"><li>Which keys do you use to rig a character?</li><li>How do you animate a walk cycle?</li><li>How do you unwrap so fast?</li><li>What do you press all day in the Graph Editor?</li><li>Do you edit your videos in Blender?</li><li>Who really understands the NLA?</li><li>What is on your perfect Weight Paint page?</li><li>Can you draw better icons than ours?</li><li>Which Grease Pencil tools do you reach for?</li><li>Could you translate this into your language?</li><li>How do you keep your drivers under control?</li><li>Do you track footage? Where do you start?</li><li>Got a script that saves your day?</li><li>Would you explain this in a tutorial?</li><li>How do you paint textures by hand?</li><li>Do you own a Stream Deck we can’t test?</li></ul>
+<a class="reply" id="discord" href="https://discord.gg/JpmWuTXefY" target="_blank" rel="noopener"><span aria-hidden="true">I can help with…</span><b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/></svg>Join the Discord<span class="vh"> (opens in a new tab)</span></b></a></div>
+</div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="h-faq"><div class="wrap faq-grid">
+<h2 id="h-faq">Common questions</h2>
+<div><details name="faq"><summary><h3>Why “BananaDeck”?</h3></summary><div><p>Because Suzanne needs feeding.</p><p><a class="btn" href="https://fund.blender.org/" target="_blank" rel="noopener">Support Blender<span class="vh"> (opens in a new tab)</span></a></p></div></details><details name="faq"><summary><h3>Which Stream Decks does it work with?</h3></summary><div><p>The XL, Standard, Mini, Plus and Neo. The pages are designed for the XL and adapt to smaller models, which show the first keys of each page. With several Stream Decks, you choose which ones get the Blender pages.</p></div></details><details name="faq"><summary><h3>What do I need?</h3></summary><div><p>Blender 5.0 or later, and the app that drives your Stream Deck: the Elgato app 6.6 or later on Windows and macOS, or <a href="https://github.com/nekename/OpenDeck">OpenDeck</a> on Linux.</p></div></details><details name="faq"><summary><h3>Does it work with my addons and my own brushes?</h3></summary><div><p>Yes. The brushes of your asset libraries and of the open file are in the list, with their preview. So are the operators your addons bring to Blender.</p><p>They do not land on the deck by themselves: you choose the ones you want, from the settings of a key or with a right-click in Blender, then “Add to deck”. An addon’s operator that has no icon here shows its initials, and you can pick an icon for it.</p></div></details><details name="faq"><summary><h3>Does a profile I build work on every system?</h3></summary><div><p>Yes. Build it once on Windows, macOS or Linux, export it from the addon, and install it on another computer with your keys, settings and icons. It goes both ways between the Elgato app and OpenDeck.</p><p>Keys of other plugins need those plugins there too, and a script key needs its Python file on that computer.</p></div></details><details name="faq"><summary><h3>Will it change my own shortcuts or pages?</h3></summary><div><p>No. Your Blender keymap is not touched, and Toggle mode follows it. The plugin never overwrites a page that exists.</p></div></details><details name="faq"><summary><h3>I am new to Blender. Is it for me?</h3></summary><div><p>Yes. The keys show the tools of the mode you are in, with a name and an icon, so you do not have to learn the shortcuts first. Keep Blender’s own tutorials close: BananaDeck shows you the tools, it does not teach you how to use them.</p></div></details><details name="faq"><summary><h3>Do I need to know how to script?</h3></summary><div><p>No. Everything is set with the mouse, in the Stream Deck app or from Blender’s right-click menu. Python scripts are there if you want them. A script can do anything on your computer, so only run the ones you trust.</p></div></details><details name="faq"><summary><h3>Does it send anything online?</h3></summary><div><p>No. An addon in Blender talks to a plugin on your Stream Deck, on your computer only. There is no account.</p></div></details><details name="faq"><summary><h3>Is it really free?</h3></summary><div><p>Yes. BananaDeck is free software under the GPL-3.0 license: use it, change it, share it.<span data-give> If it helps you, you can <a href="https://buymeacoffee.com/JaiPasDBlaZz" target="_blank" rel="noopener">buy me a coffee<span class="vh"> (opens in a new tab)</span></a>.</span></p></div></details><details name="faq"><summary><h3>A key shows an alert. What do I do?</h3></summary><div><p>Open the settings of that key: the top of the panel says whether Blender is connected, and the plugin settings explain what is missing. Keys that press real keyboard keys also need Blender in front, and macOS or Linux may ask for your permission the first time.</p><p>Still stuck? <a href="https://discord.gg/JpmWuTXefY" target="_blank" rel="noopener">Ask us on Discord<span class="vh"> (opens in a new tab)</span></a>.</p></div></details></div>
+</div></section>
+
+<section class="free" id="source" aria-labelledby="h-source"><div class="wrap">
+<div class="free-text"><h2 id="h-source">More people in Blender.</h2>
+<p>That is the goal. The first time, Blender can feel like a wall of shortcuts. Keys with a name and an icon make the first steps easier, and save time for those who know it by heart.</p>
+<p>So BananaDeck is free, for everyone: no account, no price, no code to write. The more we are to create, the more we are to help, here and in Blender itself.</p>
+<div class="cta"><a class="btn primary" href="https://www.blender.org/download/" target="_blank" rel="noopener">Get Blender<span class="vh"> (opens in a new tab)</span></a><a class="btn" href="https://fund.blender.org/" target="_blank" rel="noopener">Support Blender<span class="vh"> (opens in a new tab)</span></a><a data-give class="btn" href="https://buymeacoffee.com/JaiPasDBlaZz" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M9 5V3M13 5V3"/></svg>Buy me a coffee<span class="vh"> (opens in a new tab)</span></a></div></div>
+<div class="repos">
+<a href="https://github.com/JaiPasDBlaZz/BananaDeck"><img src="favicon.svg" alt="" width="40" height="40" loading="lazy"><span><strong>BananaDeck</strong>Stream Deck plugin, GPL-3.0 license</span><em>View on GitHub</em></a>
+<a href="https://github.com/JaiPasDBlaZz/BlueBerry"><img src="blueberry.svg" alt="" width="40" height="40" loading="lazy"><span><strong>BlueBerry</strong>Blender addon, GPL-3.0 license</span><em>View on GitHub</em></a>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Made with love <a href="https://forum.blender.org/u/cyanurzz/summary" target="_blank" rel="noopener">since 2023<span class="vh"> (proof on the Blender forum, opens in a new tab)</span></a>, released in 2026, by <a href="https://github.com/JaiPasDBlaZz">JaiPasDBlaZz</a></span><span>BananaDeck is an independent project, not affiliated with the Blender Foundation or Elgato.</span></div></footer>
+</body>
+</html>
