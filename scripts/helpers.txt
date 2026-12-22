@@ -1,0 +1,15 @@
+# The people who help BananaDeck in another way than code or money, shown on the community cards
+# of the website: tutorials, translations, testing, icons, pages...
+#
+# One person per line, the first one first on the site:
+#
+#     Name | Role
+#     Name | Role | GitHub login
+#
+# Write the name the person chose to show. The role is a few words in English; to show it in French
+# on the French page, give it a line in BananaDeck/lang/fr.json (Icons, Tutorials, Translations and
+# Testing are there already). The GitHub login is optional: it brings the photo of the profile, and
+# someone who also wrote code keeps a single card, with both roles. For several roles, write several
+# lines with the same name.
+#
+# Save, commit and push: the site shows it a minute later. To take someone off, delete their line.
