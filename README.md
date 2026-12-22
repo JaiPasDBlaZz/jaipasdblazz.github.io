@@ -48,10 +48,17 @@ the Actions tab. Nothing else starts it: new contributors show up at the next pu
 the repository. Just before, `scripts/people.py` writes the cards of the people who help in its own
 copy of the page: they are never committed. The people who gave on Buy me a
 coffee are kept by hand, one nickname per line, in `scripts/supporters.txt`: add a line, push, and
-the card is on the site. Its secrets are optional, a missing one leaves its people out:
+the card is on the site. The people who help in another way (tutorials, translations, testing…)
+are kept by hand too, in `scripts/helpers.txt`: `Name | Role`, and a GitHub login after a third
+`|` for the photo of the profile. One person has one card: someone who is in several lists, or on
+several lines, gets a single card that names all they bring. `scripts/people-hidden.txt` lists the
+people who asked not to be shown.
 
-- `CONTRIBUTORS_TOKEN`: a token that can read the plugin's repository, for its contributors;
-- `PATREON_TOKEN`: Patreon.
+The contributors of the plugin are read from its public repository, with the token of the run. Its
+secrets are optional:
+
+- `CONTRIBUTORS_TOKEN`: another token to read the contributors with, when the one of the run is not enough;
+- `PATREON_TOKEN`: Patreon, whose people are left out without it.
 
 Last, `scripts/check.py` reads every page that is about to be published: a link, an image or an
 anchor that names something the site does not have, or a page that is not sound HTML, and nothing
