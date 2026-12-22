@@ -1,0 +1,10 @@
+{
+ "sculpt-workflow/JoinAndVoxelFromSculpt.py": {
+  "name": "Join and voxel remesh",
+  "description": "Click another object: it is joined into the one you sculpt, then both are remeshed as one, at the finest voxel size of the two."
+ },
+ "sculpt-workflow/add_mesh_menu.py": {
+  "name": "Add Mesh menu",
+  "description": "Goes back to Object mode and opens the Add ▸ Mesh menu under the mouse, from any mode."
+ }
+}

@@ -1,0 +1,36 @@
+[
+ {
+  "id": "sculpt-workflow-joinandvoxelfromsculpt",
+  "file": "sculpt-workflow/JoinAndVoxelFromSculpt.py",
+  "name": "Join and voxel remesh",
+  "description": "Click another object: it is joined into the one you sculpt, then both are remeshed as one, at the finest voxel size of the two.",
+  "author": "JaiPasDBlaZz",
+  "photo": "assets/people/jaipasdblazz.webp",
+  "blender": "5.3",
+  "license": "CC BY 4.0",
+  "alone": true,
+  "source": "pages",
+  "pages": "Sculpt Workflow",
+  "pages_id": "sculpt-workflow",
+  "lines": 134,
+  "size": 5123,
+  "code": "import bpy\nimport numpy as np\nfrom bpy_extras import view3d_utils\n\n# Safety floor for the voxel size (in the active object's local units).\nMIN_VOXEL_SIZE = 0.002\n\n\ndef average_edge_length(obj, to_space):\n    \"\"\"Average edge length of a mesh object, measured in the given space.\"\"\"\n    mesh = obj.data\n    if not mesh.edges:\n        return None\n    co = np.empty(len(mesh.vertices) * 3, dtype=np.float32)\n    mesh.vertices.foreach_get(\"co\", co)\n    co.shape = (-1, 3)\n    mat = np.array(to_space @ obj.matrix_world)\n    co = co @ mat[:3, :3].T + mat[:3, 3]\n    idx = np.empty(len(mesh.edges) * 2, dtype=np.int32)\n    mesh.edges.foreach_get(\"vertices\", idx)\n    idx.shape = (-1, 2)\n    return float(np.linalg.norm(co[idx[:, 0]] - co[idx[:, 1]], axis=1).mean())\n\n\ndef find_view3d(context, x, y):\n    \"\"\"Return (area, region, rv3d) of the 3D viewport under the mouse.\"\"\"\n    for area in context.window.screen.areas:\n        if area.type != 'VIEW_3D':\n            continue\n        for region in area.regions:\n            if (region.type == 'WINDOW'\n                    and region.x <= x < region.x + region.width\n                    and region.y <= y < region.y + region.height):\n                return area, region, area.spaces.active.region_3d\n    return None, None, None\n\n\nclass OBJECT_OT_join_pick_voxel_remesh(bpy.types.Operator):\n    \"\"\"Click another object: join it into the active one, then voxel remesh\"\"\"\n    bl_idname = \"object.join_pick_voxel_remesh\"\n    bl_label = \"Join Picked Object and Voxel Remesh\"\n    bl_options = {'REGISTER', 'UNDO'}\n\n    @classmethod\n    def poll(cls, context):\n        obj = context.active_object\n        return obj is not None and obj.type == 'MESH'\n\n    def invoke(self, context, event):\n        context.workspace.status_text_set(\n            \"Click the object to join   |   Esc / Right click: cancel\")\n        context.window.cursor_modal_set('EYEDROPPER')\n        context.window_manager.modal_handler_add(self)\n        return {'RUNNING_MODAL'}\n\n    def finish(self, context):\n        context.workspace.status_text_set(None)\n        context.window.cursor_modal_restore()\n\n    def modal(self, context, event):\n        if event.type in {'ESC', 'RIGHTMOUSE'}:\n            self.finish(context)\n            return {'CANCELLED'}\n\n        if event.type == 'LEFTMOUSE' and event.value == 'PRESS':\n            target, area, region = self.pick(context, event)\n            if target is None:\n                self.report({'WARNING'}, \"No other mesh object under the cursor\")\n                return {'RUNNING_MODAL'}\n            self.finish(context)\n            with context.temp_override(area=area, region=region):\n                self.join_and_remesh(context, target)\n            return {'FINISHED'}\n\n        # Let viewport navigation through while picking.\n        return {'PASS_THROUGH'}\n\n    def pick(self, context, event):\n        area, region, rv3d = find_view3d(context, event.mouse_x, event.mouse_y)\n        if area is None:\n            return None, None, None\n        coord = (event.mouse_x - region.x, event.mouse_y - region.y)\n        origin = view3d_utils.region_2d_to_origin_3d(region, rv3d, coord)\n        direction = view3d_utils.region_2d_to_vector_3d(region, rv3d, coord)\n        depsgraph = context.evaluated_depsgraph_get()\n        hit, _loc, _nor, _idx, obj, _mat = context.scene.ray_cast(\n            depsgraph, origin, direction)\n        if not hit or obj is None:\n            return None, None, None\n        obj = obj.original\n        if obj.type != 'MESH' or obj == context.active_object:\n            return None, None, None\n        return obj, area, region\n\n    def join_and_remesh(self, context, target):\n        active = context.active_object\n        was_sculpt = context.mode == 'SCULPT'\n\n        # Object mode flushes the sculpt data and is required to join.\n        bpy.ops.object.mode_set(mode='OBJECT')\n\n        # Measure both meshes in the active object's local space, because\n        # the voxel size is expressed in that space after the join.\n        to_local = active.matrix_world.inverted()\n        lengths = [l for l in (average_edge_length(active, to_local),\n                               average_edge_length(target, to_local)) if l]\n        voxel_size = max(min(lengths), MIN_VOXEL_SIZE) if lengths else None\n\n        for obj in context.view_layer.objects:\n            obj.select_set(False)\n        active.select_set(True)\n        target.select_set(True)\n        context.view_layer.objects.active = active\n        bpy.ops.object.join()\n\n        if voxel_size is not None:\n            active.data.remesh_voxel_size = voxel_size\n        bpy.ops.object.voxel_remesh()\n\n        if was_sculpt:\n            bpy.ops.object.mode_set(mode='SCULPT')\n        self.report({'INFO'}, f\"Joined and remeshed, voxel size {voxel_size:.4f}\")\n\n\ndef register():\n    existing = getattr(bpy.types, \"OBJECT_OT_join_pick_voxel_remesh\", None)\n    if existing is not None:\n        bpy.utils.unregister_class(existing)\n    bpy.utils.register_class(OBJECT_OT_join_pick_voxel_remesh)\n\n\nif __name__ == \"__main__\":\n    register()\n    bpy.ops.object.join_pick_voxel_remesh('INVOKE_DEFAULT')\n"
+ },
+ {
+  "id": "sculpt-workflow-add_mesh_menu",
+  "file": "sculpt-workflow/add_mesh_menu.py",
+  "name": "Add Mesh menu",
+  "description": "Goes back to Object mode and opens the Add ▸ Mesh menu under the mouse, from any mode.",
+  "author": "JaiPasDBlaZz",
+  "photo": "assets/people/jaipasdblazz.webp",
+  "blender": "5.3",
+  "license": "CC BY 4.0",
+  "alone": true,
+  "source": "pages",
+  "pages": "Sculpt Workflow",
+  "pages_id": "sculpt-workflow",
+  "lines": 8,
+  "size": 285,
+  "code": "import bpy\n\n# Back to Object Mode (needs an active object to switch from another mode)\nif bpy.context.mode != 'OBJECT' and bpy.context.active_object:\n    bpy.ops.object.mode_set(mode='OBJECT')\n\n# Open the Add > Mesh menu under the mouse\nbpy.ops.wm.call_menu(name=\"VIEW3D_MT_mesh_add\")\n"
+ }
+]

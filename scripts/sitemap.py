@@ -15,8 +15,8 @@ ROOT = Path(__file__).resolve().parent.parent
 ADDRESS = 'https://jaipasdblazz.github.io/'
 # The pages a visitor can land on, the most useful first. An index.html is the address of its folder.
 PAGES = [
-    'BananaDeck/index.html', 'BananaDeck/packs.html', 'BananaDeck/pages.html',
-    'BananaDeck/fr/index.html', 'BananaDeck/fr/packs.html', 'BananaDeck/fr/pages.html',
+    'BananaDeck/index.html', 'BananaDeck/packs.html', 'BananaDeck/pages.html', 'BananaDeck/scripts.html',
+    'BananaDeck/fr/index.html', 'BananaDeck/fr/packs.html', 'BananaDeck/fr/pages.html', 'BananaDeck/fr/scripts.html',
     'BlueBerry/index.html', 'BlueBerry/docs.html', 'BlueBerry/api.html',
     'BlueBerry/commands.html', 'BlueBerry/architecture.html',
 ]
