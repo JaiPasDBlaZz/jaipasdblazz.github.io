@@ -1,0 +1,5 @@
+# The people who gave on Buy me a coffee, shown on the community cards of the BananaDeck website.
+#
+# One nickname per line, the first one first on the site. Write the nickname the person gave, never
+# a full name they did not choose to show. Save, commit and push: the site shows it a minute later.
+# To take someone off, delete their line.
