@@ -22,8 +22,9 @@ alone.
 | `scripts/french.py` | writes the French copies of the BananaDeck pages in `BananaDeck/fr/`, from `BananaDeck/lang/fr.json` |
 | `scripts/stamp.py` | marks the scripts and style sheets of the published pages with their content, so a browser never pairs a new page with an old script |
 | `scripts/sitemap.py` | writes the sitemap of both sites when they are published |
+| `scripts/search_data.py` | writes in the published pages the data search engines read from their text: the questions (FAQPage) and the breadcrumb |
 | `scripts/check.py` | checks the links and the HTML of both sites; the workflow publishes nothing when it finds an error |
-| `root/` | the pages at the root of the address, which send the visitor to BananaDeck, and `robots.txt` |
+| `root/` | the files at the root of the address: the page that sends the visitor to BananaDeck, `robots.txt`, `llms.txt` (the sites summed up for assistants) and the IndexNow key (`<key>.txt`) |
 | `.github/workflows/site.yml` | publishes both sites on GitHub Pages |
 
 ## Changing a site

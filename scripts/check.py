@@ -33,7 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITES = ('BananaDeck', 'BlueBerry')
-AT_ROOT = ('index.html', '404.html', 'robots.txt')  # the files of root/
+AT_ROOT = tuple(sorted(file.name for file in (ROOT / 'root').iterdir()))  # the files of root/
 ADDRESS = 'https://jaipasdblazz.github.io/'
 # A link to a file of this repository on GitHub is looked for here: the push that publishes the
 # page is also the one that brings the file, and before it GitHub would answer "not found".

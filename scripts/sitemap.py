@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Writes the sitemap of the two websites: one line per page, dated by its last commit.
+"""Writes the sitemap of the two websites: one entry per page, dated by its last commit.
 
     python3 scripts/sitemap.py _published/sitemap.xml
 
 The file goes to the root of the address, where robots.txt names it. A page without a commit
-(or a copy without the history) takes the date of the day.
+(or a copy without the history) takes the date of the day. A page that exists in English and in
+French names both, as its own <link rel="alternate" hreflang> do.
 """
 import datetime
 import subprocess
@@ -31,13 +32,25 @@ def changed(page):
     return day or datetime.date.today().isoformat()
 
 
+def languages(page):
+    """The addresses of a page per language, when it has a French copy."""
+    site, _, name = page.partition('/')
+    english = name.removeprefix('fr/')
+    if not (ROOT / site / 'fr' / english).is_file():
+        return ''
+    there = {'en': f'{site}/{english}', 'fr': f'{site}/fr/{english}', 'x-default': f'{site}/{english}'}
+    return ''.join(f'<xhtml:link rel="alternate" hreflang="{language}" href="{ADDRESS + file.removesuffix("index.html")}"/>'
+                   for language, file in there.items())
+
+
 def sitemap():
-    lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for page in PAGES:
         if not (ROOT / page).is_file():
             raise SystemExit(f'sitemap: {page} does not exist')
         address = ADDRESS + page.removesuffix('index.html')
-        lines.append(f'\t<url><loc>{address}</loc><lastmod>{changed(page)}</lastmod></url>')
+        lines.append(f'\t<url><loc>{address}</loc><lastmod>{changed(page)}</lastmod>{languages(page)}</url>')
     return '\n'.join(lines + ['</urlset>', ''])
 
 

@@ -18,6 +18,11 @@
 #
 # Last, scripts/check.py checks the links and the HTML of what is about to be published: nothing is
 # published when it finds an error.
+#
+# Once the sites are published, the addresses of the sitemap are sent to IndexNow, which tells Bing
+# and the search engines that follow it that the pages changed (Google does not listen to it: it
+# reads the sitemap). The key is the name of the .txt file of root/, public by design. A failure
+# there never fails the publication.
 name: Website
 
 on:
@@ -31,6 +36,7 @@ on:
       - scripts/sitemap.py
       - scripts/french.py
       - scripts/stamp.py
+      - scripts/search_data.py
       - scripts/check.py
       - scripts/people-hidden.txt
       - scripts/supporters.txt
@@ -74,8 +80,9 @@ jobs:
         run: |
           mkdir _published
           cp -R BananaDeck BlueBerry _published/
-          cp root/index.html root/404.html root/robots.txt _published/
+          cp root/* _published/
           python3 scripts/sitemap.py _published/sitemap.xml
+          python3 scripts/search_data.py _published
           python3 scripts/stamp.py _published
           touch _published/.nojekyll
       # One error, a link to a file that is not there or a page that is not sound HTML, and nothing is published.
@@ -86,3 +93,17 @@ jobs:
           path: _published
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Tell the search engines the pages changed
+        continue-on-error: true
+        run: |
+          key=$(basename "$(ls root/*.txt | grep -E '/[0-9a-f]{32}\.txt$')" .txt)
+          python3 - "$key" <<'PY'
+          import json, re, sys, urllib.request
+          from pathlib import Path
+          key = sys.argv[1]
+          pages = re.findall(r'<loc>([^<]+)</loc>', Path('_published/sitemap.xml').read_text(encoding='utf-8'))
+          body = {'host': 'jaipasdblazz.github.io', 'key': key, 'keyLocation': f'https://jaipasdblazz.github.io/{key}.txt', 'urlList': pages}
+          request = urllib.request.Request('https://api.indexnow.org/indexnow', json.dumps(body).encode(), {'Content-Type': 'application/json; charset=utf-8'})
+          with urllib.request.urlopen(request, timeout=30) as answer:
+              print('indexnow:', answer.status, len(pages), 'pages')
+          PY

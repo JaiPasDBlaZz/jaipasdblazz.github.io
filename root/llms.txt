@@ -1,0 +1,27 @@
+# BananaDeck and BlueBerry
+
+> BananaDeck is a free and open source Stream Deck plugin for Blender, made for artists first, on Linux, Windows and macOS: the keys follow the mode and the editor you work in. BlueBerry is the Blender add-on it talks to: a local WebSocket and HTTP server that exposes Blender's Python API (bpy) to any program.
+
+Both are made by JaiPasDBlaZz, under the GPL-3.0 license. They need Blender 5.0 or later. BananaDeck works with the Elgato Stream Deck app 6.6 or later on Windows and macOS, and with OpenDeck on Linux, on the Stream Deck XL, Standard, Mini, Plus and Neo.
+
+## BananaDeck, for artists
+
+- [BananaDeck](https://jaipasdblazz.github.io/BananaDeck/): what it does, download, installation in two steps, common questions
+- [Icon packs](https://jaipasdblazz.github.io/BananaDeck/packs.html): free Blender icon packs for the keys, and how to draw one
+- [Pages and profiles](https://jaipasdblazz.github.io/BananaDeck/pages.html): ready-made Stream Deck profiles and pages for Blender
+- [Scripts](https://jaipasdblazz.github.io/BananaDeck/scripts.html): free Python scripts for Blender, to run from a key
+- [BananaDeck en français](https://jaipasdblazz.github.io/BananaDeck/fr/): the same pages in French
+- [Source code](https://github.com/JaiPasDBlaZz/BananaDeck): the plugin, written in Rust
+
+## BlueBerry, for developers
+
+- [BlueBerry](https://jaipasdblazz.github.io/BlueBerry/): what it is and how it works
+- [Getting started](https://jaipasdblazz.github.io/BlueBerry/docs.html): installation and first requests
+- [API reference](https://jaipasdblazz.github.io/BlueBerry/api.html): WebSocket protocol and HTTP endpoints
+- [Commands](https://jaipasdblazz.github.io/BlueBerry/commands.html): every command with its parameters
+- [Architecture](https://jaipasdblazz.github.io/BlueBerry/architecture.html): how the add-on is built
+- [Source code](https://github.com/JaiPasDBlaZz/BlueBerry): the add-on, written in Python
+
+## Community
+
+- [Discord](https://discord.gg/JpmWuTXefY): help, ideas, shared packs, pages and scripts

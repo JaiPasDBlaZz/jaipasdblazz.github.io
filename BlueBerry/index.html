@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
-<meta name="description" content="BlueBerry: a Blender add-on that runs a local WebSocket and HTTP server and exposes Blender's Python API (bpy). Live context out, commands in. Free and open source.">
+<meta name="description" content="BlueBerry: a Blender add-on that exposes Blender's Python API (bpy) over a local WebSocket and HTTP server. Free and open source, on Linux, Windows and macOS.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>BlueBerry: WebSocket and HTTP API to read and control Blender</title>
 <link rel="canonical" href="https://jaipasdblazz.github.io/BlueBerry/">
@@ -12,7 +13,7 @@
 <meta property="og:site_name" content="BlueBerry">
 <meta property="og:url" content="https://jaipasdblazz.github.io/BlueBerry/">
 <meta property="og:title" content="BlueBerry: WebSocket and HTTP API to read and control Blender">
-<meta property="og:description" content="BlueBerry: a Blender add-on that runs a local WebSocket and HTTP server and exposes Blender's Python API (bpy). Live context out, commands in. Free and open source.">
+<meta property="og:description" content="BlueBerry: a Blender add-on that exposes Blender's Python API (bpy) over a local WebSocket and HTTP server. Free and open source, on Linux, Windows and macOS.">
 <meta property="og:image" content="https://jaipasdblazz.github.io/BlueBerry/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,7 +22,7 @@
 <meta name="theme-color" content="#1D1D1D">
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "BlueBerry", "url": "https://jaipasdblazz.github.io/BlueBerry/", "image": "https://jaipasdblazz.github.io/BlueBerry/share.png", "description": "BlueBerry: a Blender add-on that runs a local WebSocket and HTTP server and exposes Blender's Python API (bpy). Live context out, commands in. Free and open source.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux", "softwareRequirements": "Blender 5.0 or later", "downloadUrl": "https://github.com/JaiPasDBlaZz/BlueBerry/releases/latest/download/BlueBerry.zip", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "JaiPasDBlaZz", "url": "https://github.com/JaiPasDBlaZz"}, "sameAs": ["https://github.com/JaiPasDBlaZz/BlueBerry"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "BlueBerry", "url": "https://jaipasdblazz.github.io/BlueBerry/", "image": "https://jaipasdblazz.github.io/BlueBerry/share.png", "description": "BlueBerry: a Blender add-on that exposes Blender's Python API (bpy) over a local WebSocket and HTTP server. Free and open source, on Linux, Windows and macOS.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, Windows, macOS", "softwareRequirements": "Blender 5.0 or later", "downloadUrl": "https://github.com/JaiPasDBlaZz/BlueBerry/releases/latest/download/BlueBerry.zip", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "JaiPasDBlaZz", "url": "https://github.com/JaiPasDBlaZz"}, "sameAs": ["https://github.com/JaiPasDBlaZz/BlueBerry"]}</script>
 <style>
 @font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/inter-latin-800-normal.woff2) format('woff2')}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/jetbrains-mono-latin-700-normal.woff2) format('woff2')}
 @media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
